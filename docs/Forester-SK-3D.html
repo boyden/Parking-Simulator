@@ -4,7 +4,7 @@
 header{height:71px;background:#fff;padding:0 max(2.2vw,16px);border-bottom:1px solid var(--ui-line);gap:22px}header svg{flex-shrink:0}nav{margin:auto;gap:3px;border-radius:11px;padding:4px;background:#f4f6f8}nav button{border:1px solid transparent;background:transparent;color:var(--ui-muted);padding:7px 16px}nav button.sel{background:#fff;color:var(--ui-selected-ink);box-shadow:0 1px 4px #15414b20;border-color:var(--ui-line)}.lite{background:transparent;border-color:transparent;color:var(--ui-muted)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:16px;max-width:1920px;margin:auto;padding:17px max(2.2vw,16px) 12px}
 .card{background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:var(--ui-radius-panel);overflow:hidden;box-shadow:0 3px 8px #25404704}
-#sim{min-width:0;display:flex;flex-direction:column}.bar{padding:11px 15px;min-height:57px;gap:6px}.tabs{gap:4px}.tabs button{padding:6px 10px;color:var(--ui-muted);border:0;font-size:13px}.tabs button.sel,button.on{background:var(--ui-selected);color:var(--ui-selected-ink);border-color:var(--ui-selected-border)}.viewbar button kbd{font:11px Arial,sans-serif;padding-right:5px;color:inherit}
+#sim{min-width:0;display:flex;flex-direction:column}.bar{padding:11px 15px;min-height:57px;gap:6px}.tabs{gap:4px}.tabs button{padding:6px 10px;color:var(--ui-muted);border:0;font-size:13px}.tabs button.sel,button.on{background:var(--ui-selected);color:var(--ui-selected-ink);border-color:var(--ui-selected-border)}#views button kbd{font:11px Arial,sans-serif;padding-right:5px;color:inherit}
 #stage{isolation:isolate;position:relative;flex:auto;overflow:hidden;background:#bcd7e1;min-height:max(408px,calc(100dvh - 399px));touch-action:none;cursor:grab}
 #canvas{position:absolute;width:100%;height:100%;display:block;inset:0}#stage:active{cursor:grabbing}
 .overlay{position:absolute;background:#091f2fea;color:white;padding:7px 11px;border-radius:9px;backdrop-filter:blur(8px);font-size:12px;user-select:none;pointer-events:none}.overlay b{font-size:15px}#status{top:14px;left:14px;gap:10px}#status i{width:6px;height:6px;border-radius:50%;background:#63e2b0}#gear{border-right:1px solid #ffffff4a;padding-right:10px}#hint{bottom:12px;left:12px;max-width:88%;line-height:1.75}.rightTools{position:absolute;top:14px;right:14px;display:grid;gap:5px}.rightTools button{font:19px/1 Arial,sans-serif;border:none;color:white;background:#091f2fea;border-radius:8px;padding:0;width:31px;height:31px}#look{position:absolute;left:50%;top:14px;transform:translateX(-50%);gap:3px}#look button{background:#091f2fea;color:white;font-size:12px;border-color:transparent;padding:7px}#look button.sel{background:var(--ui-primary)}
@@ -194,7 +194,7 @@ main:has(#calPanel:not([hidden])) aside>:not(#calPanel){display:none!important}
  #liveTabs{margin:0 12px 6px}
 }
 </style><style>
-#sceneSettings{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 12px;background:#f4f6f8;border-top:1px solid var(--ui-line)}
+#sceneSettings{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 12px;background:#f4f6f8;border-bottom:1px solid var(--ui-line)}
 #slots{display:grid;min-width:0;flex:1 1 366px;gap:5px}
 #sceneSettings label{align-items:center;gap:5px;color:var(--ui-muted);font-size:12px;font-weight:550}
 #sceneSettings select{min-width:0;max-width:100%;font-size:12px;padding:5px 6px;border-radius:8px}
@@ -267,18 +267,17 @@ main:has(#calPanel:not([hidden])) aside>:not(#calPanel){display:none!important}
 .scene-vehicles label{display:grid;grid-template-columns:max-content minmax(0,1fr)}
 #visualPicker{grid-column:2;grid-row:1 / span 2;padding:6px 8px;font-size:12px;font-weight:600}
 .scene-vehicles:has(#rearLabel[hidden]) #visualPicker{grid-row:1}
-.bar.practiceBar{justify-content:flex-end}
-.practiceBar:not(:has(> :not([hidden]))){display:none}
-.viewbar{flex-wrap:wrap;gap:5px 9px;padding:7px 12px;background:#fff;color:var(--ui-ink);border-bottom:1px solid var(--ui-line)}
-.viewbar #legend{flex:1 1 260px;min-height:0;padding:0;border-bottom:0;justify-content:flex-end}
+.bar.practiceBar{justify-content:space-between}
+.sceneBar{flex-wrap:wrap;gap:5px 9px;padding:7px 12px;background:#fff;color:var(--ui-ink);border-bottom:1px solid var(--ui-line)}
+.sceneBar #legend{flex:1 1 260px;min-height:0;padding:0;border-bottom:0;justify-content:flex-end}
 #lines{font-size:12px}
 @media(min-width:791px) and (max-width:1080px){
  #slots{flex-basis:306px}
  .scene-vehicles{flex-basis:245px}
 }
 @media(max-width:790px){
- .viewbar{padding:6px 9px}
- .viewbar #legend{flex-basis:100%;justify-content:flex-start}
+ .sceneBar{padding:6px 9px}
+ .sceneBar #legend{flex-basis:100%;justify-content:flex-start}
  #sceneSettings{padding:6px 10px}
  #slots,.scene-vehicles{flex-basis:100%}
  #spaceHint{font-size:11px}
@@ -288,8 +287,8 @@ main:has(#calPanel:not([hidden])) aside>:not(#calPanel){display:none!important}
  #sim.large #slots,main:has(:is(#calPanel,#seatcard):not([hidden])) #slots{display:none}
 }
 @media(max-width:585px){
- .viewbar #views{width:auto;min-width:0;flex:1;justify-content:space-between}
- .viewbar #views button{flex:1}
+ .practiceBar #views{min-width:0;flex:1 0 100%;margin-bottom:0}
+ .practiceBar #views button{flex:1}
  #lines{flex:none}
 }
 @media(max-width:400px){
@@ -357,7 +356,7 @@ main:has(#calPanel:not([hidden])) aside>:not(#calPanel){display:none!important}
 
 /* Fullscreen cabin viewer reuses the simulation's one live WebGL canvas. */
 #cabTop,#cabPanel,#cabHelp,#cabNotice{display:none}
-#views #explore{color:var(--ui-selected-ink);background:var(--ui-selected)}
+#views #explore{background:transparent}
 #stage:has(#look:not([hidden])) .rightTools{top:61px}
 @media(max-width:1130px){.bar{flex-wrap:wrap}#views button{padding-inline:6px}}
 @media(max-width:790px){#stage:has(#look:not([hidden])) .rightTools{top:8px}#views button{font-size:12px;padding-inline:4px}}
@@ -868,7 +867,6 @@ body:has(#sightLab[open]){overflow:hidden}
  #modes button{padding:5px 3px}
 }
 @media(max-height:590px){
- #sim.large .practiceBar:not(:has(#leaveRecovery:not([hidden]),#turnCue:not([hidden]))){display:none}
  #sim.large #practiceTabs{display:none}
  #sim.large #practiceTabs:has(#leaveRecovery:not([hidden])){display:flex;flex:0 0 auto;order:0}
  #sim.large #practiceTabs:has(#leaveRecovery:not([hidden]))>:not(#leaveRecovery){display:none}
@@ -924,8 +922,8 @@ body>header :focus-visible{outline-color:var(--ui-sky)}
 body>main{padding:14px clamp(12px,1.6vw,32px);gap:14px;grid-template-columns:minmax(0,1fr) clamp(306px,24vw,350px)}
 body>main .card:not(.exploring,.large){border-color:var(--ui-line);box-shadow:0 2px 5px #091f2f10}
 #sim:not(.large,.exploring) .practiceBar{padding:9px 14px;justify-content:space-between;gap:8px 12px}
-.sceneTools{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-#sceneToggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;padding:7px 10px;color:var(--ui-dark)}
+.sceneTools{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 auto}
+#sceneToggle{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:8px;font-size:13px;padding:7px 10px;color:var(--ui-dark)}
 #sceneToggle[aria-expanded=true]{color:var(--ui-selected-ink);border-color:var(--ui-selected-border);background:var(--ui-selected)}
 #sceneToggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
 #sceneSummary{font-size:13px;color:var(--ui-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -937,16 +935,17 @@ body>main .card:not(.exploring,.large){border-color:var(--ui-line);box-shadow:0 
 #practiceTabs select{max-width:112px}
 #sim.large .sceneTools{display:none}
 #sim.large #sceneSettings{display:none}
-#sim.large .practiceBar:has(#turnCue[hidden]):has(#practiceTabs[hidden]){display:none}
-#sim:not(.large,.exploring) .viewbar{padding:9px 14px;gap:6px 10px}
+#sim.large .sceneBar:has(#lines[hidden]){display:none}
+#sim.large .sceneBar{justify-content:center;padding-block:4px}
+#sim:not(.large,.exploring) .sceneBar{padding:9px 14px;gap:6px 10px}
 #sim:not(.large,.exploring) #views{padding:0;background:none;gap:3px}
 #sim:not(.large,.exploring) #views button{color:#334b5f;padding:7px 10px}
 #sim:not(.large,.exploring) #views button.sel{background:var(--ui-selected);color:var(--ui-selected-ink);box-shadow:none}
-#sim:not(.large,.exploring) #views button:hover{background:#f4f6f8}
+#sim:not(.large,.exploring) #views button:not(.sel):hover{background:#f4f6f8}
 #sim:not(.large,.exploring) #views #explore{border:none;border-radius:8px;margin:0}
 #views kbd{opacity:.72;font-variant-numeric:tabular-nums}
 #lines{padding:6px 9px}
-#sim:not(.large,.exploring) .viewbar #legend{padding:0;gap:4px 10px;font-size:12px;line-height:1.4}
+#sim:not(.large,.exploring) .sceneBar #legend{padding:0;gap:4px 10px;font-size:12px;line-height:1.4}
 #sim:not(.large,.exploring) #lesson{padding:12px 15px 15px}
 .lessonTitle{margin-top:12px}
 #transport button,#transport select{border-radius:9px;font-size:13px}
@@ -1015,7 +1014,7 @@ aside .controls{gap:10px}
  aside .drives button{padding-block:8px}
  #steer{margin:3px 0 5px}
  .controls .division{padding-top:6px}
- #sim:not(.large,.exploring) .viewbar{padding-block:6px}
+ #sim:not(.large,.exploring) .sceneBar{padding-block:6px}
  #sim:not(.large,.exploring) #lesson{padding-block:9px}
 }
 @media(max-width:1359px){
@@ -1038,13 +1037,14 @@ aside .controls{gap:10px}
  .headBtns button{width:auto;padding:0 9px}
  .headBtns button span{display:block}
  #practiceTabs button,#practiceTabs select{font-size:12px;padding-inline:7px}
+ .sceneTools{flex:1}
  #sceneSummary{font-size:12px}
  #sim:not(.large,.exploring) #views button{padding-inline:7px}
- #sim:not(.large,.exploring) .viewbar #legend{flex-basis:100%;justify-content:flex-start}
+ #sim:not(.large,.exploring) .sceneBar #legend{flex-basis:100%;justify-content:flex-start}
  #mapcard,.controls.card{padding-inline:12px}
 }
 @media(min-width:791px) and (max-width:900px){
- #garageWall:not([hidden])+#sceneSummary{display:none}
+ #sceneSummary{max-width:145px}
 }
 @media(max-width:900px){
  .headBtns button{width:34px;padding:0}
@@ -1059,11 +1059,10 @@ aside .controls{gap:10px}
  body>header{padding-inline:10px}
  body>main{padding:8px;gap:10px}
  .brandbox .brand{font-size:16px}
- #sim:not(.large,.exploring) .viewbar{padding:6px 8px;gap:3px 5px}
- #sim:not(.large,.exploring) .viewbar #legend{gap:3px 9px;font-size:11px}
+ #sim:not(.large,.exploring) .sceneBar{padding:6px 8px;gap:3px 5px}
+ #sim:not(.large,.exploring) .sceneBar #legend{gap:3px 9px;font-size:11px}
  main:not(:has(:is(#calPanel,#seatcard):not([hidden]))) #sim:not(.large,.exploring) #stage{height:clamp(305px,43dvh,510px)}
- main:has(:is(#calPanel,#seatcard):not([hidden])) #sim .practiceBar,
- main:has(:is(#calPanel,#seatcard):not([hidden])) #sceneSettings{display:none}
+ main:has(:is(#calPanel,#seatcard):not([hidden])) #sim :is(#practiceTabs,#turnCue,.sceneTools,#sceneSettings,.sceneBar:has(#lines[hidden])){display:none}
  #sim:not(.large,.exploring) #lesson{padding:10px}
  #sceneSettings{padding:9px;gap:9px}
  main:not(:has(:is(#calPanel,#seatcard,#interiorTools):not([hidden]))) #sim:not(.large,.exploring) #touchRow{
@@ -1100,19 +1099,22 @@ aside .controls{gap:10px}
  #garageWall:not([hidden])+#sceneSummary{margin-left:0}
  #sim:not(.large,.exploring) #views button{font-size:12px;padding:7px 3px}
  #sim:not(.large,.exploring) #views{gap:0}
- #sim:not(.large,.exploring) .viewbar #legend{min-height:0;justify-content:flex-start;row-gap:4px}
- #sim:not(.large,.exploring) .viewbar #legend .grow{display:none}
+ #sim:not(.large,.exploring) .sceneBar #legend{min-height:0;justify-content:flex-start;row-gap:4px}
+ #sim:not(.large,.exploring) .sceneBar #legend .grow{display:none}
  #lines{font-size:11px;padding:6px}
  #transport #play{min-width:82px}
  #transport button,#transport #rate{font-size:12px;padding:7px}
  #transport :is(#prev,#next){padding:4px 9px}
  #dots button{padding-inline:5px;min-width:26px}
 }
+@media(max-width:389px){
+ #garageWall:not([hidden])+#sceneSummary{display:none}
+}
 @media(max-width:360px){
  .headBtns button{width:28px;height:31px}
  #cityQuick:before{display:none}
  #bostonOpen{max-width:122px}
- #sim:not(.large,.exploring) .viewbar #views button{font-size:11px;padding-inline:2px}
+ #sim:not(.large,.exploring) .practiceBar #views button{font-size:11px;padding-inline:2px}
  #sceneToggle .uiGlyph{display:none}
  #modes button{padding-inline:1px}
 }
@@ -1169,11 +1171,7 @@ aside .controls{gap:10px}
  </div>
 </div>
 <div class="row bar practiceBar">
-<div class="sceneTools">
- <button type="button" id="sceneToggle" aria-controls="sceneSettings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="uiGlyph"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8Zm4 10h4v6h-4Z"/></svg>场景设置<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
- <button id="garageWall" aria-pressed="false" title="在车位线尽头加一面实体墙，切换后从本练习起点开始" hidden><i aria-hidden="true"></i>车位后墙</button>
- <span id="sceneSummary"></span>
-</div>
+ <div class="tabs" id="views" role="group" aria-label="视角"><button data-view="orbit"><kbd>1</kbd>自由视角</button><button data-view="driver"><kbd>2</kbd>驾驶座</button><button data-view="top"><kbd>3</kbd>俯视</button><button data-view="rear"><kbd>4</kbd>倒车影像</button><button id="explore">内饰环视</button></div>
 <div id="turnCue" hidden><span></span><strong></strong></div>
 <div id="practiceTabs" role="group" aria-label="练习内容">
  <button id="parkPractice" title="回到普通入位的起点，重新开始">入位</button>
@@ -1189,40 +1187,6 @@ aside .controls{gap:10px}
  <button id="leaveRecovery" hidden>退出补救</button>
 </div>
 </div>
-<section id="sceneSettings" aria-label="场景设置" hidden>
-<section id="turnSetup" hidden aria-label="直角转弯设置">
- <div role="group" aria-label="转弯方向"><b>转向</b>
-  <button data-dir="-1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 16V9Q14 6 11 6H3M7 2L3 6L7 10"/></svg> 左转</button>
-  <button data-dir="1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 16V9Q4 6 7 6H15M11 2L15 6L11 10"/></svg> 右转</button>
- </div>
- <div role="group" id="turnWidths" aria-label="通道宽度"><b>通道宽</b></div>
- <div role="group" id="turnDistances" aria-label="起步时车头离墙距离"><b>起步距墙</b></div>
-</section>
-<section id="slots" hidden aria-label="邻车位置设置">
-<div id="slotIntro"><div><b id="slotTitle">前后车净距</b> <span id="spaceHint" role="status"></span></div><button id="resetSpace">恢复默认布局</button></div>
-<div id="slotOptions">
-<div id="slotLengths" role="group" aria-labelledby="slotTitle"></div>
-<button id="twins" aria-pressed="false" title="两侧都停放所选车型，例如 RAV4" hidden>两侧同款</button>
-<label id="intrusionLabel">越线<select id="intrusion" title="选择占用车位的邻车。首次选择越线时，净距变为 6.10 米"><option value="none">无</option><option value="both">前后各半</option><option value="front">仅前车</option><option value="rear">仅后车</option></select></label>
-</div>
-</section>
-<div class="scene-vehicles" role="group" aria-label="邻车车型">
- <label><span id="carLabel">前车</span><select id="car"></select></label>
- <label id="rearLabel" hidden><span>后车</span><select id="rearCar" title="更换后方车辆并重新开始"></select></label>
- <button id="visualPicker" title="按车尾图片选择车型">看图选车</button>
-</div>
-<section id="curbSetup" hidden aria-label="侧方邻车距路缘和停放角度">
- <div id="curbHeader">
-  <label><b>距路缘与角度</b><select id="curbPreset" aria-label="邻车距路缘与角度预设"></select></label>
-  <button id="randomCurb" title="只改变前后车离路缘的距离和停放角度">随机停法</button>
-  <div id="curbSummary" role="status"><span></span><span></span><strong hidden></strong></div>
-  <button id="curbToggle" aria-controls="curbPanel" aria-expanded="false">分别调整 ▾</button>
- </div>
- <div id="curbPanel" hidden>
-  <p>按车身外接矩形最近一角算，不含外镜。角度向左调，车尾近。向右调，车头近。松开后重新开始。<button id="curbTop">俯视核对</button></p>
- </div>
-</section>
-</section>
 <section id="yieldBar" aria-label="出位让行" hidden>
  <select id="trafficType" aria-label="让行对象">
   <option value="mixed">混合交通</option><option value="car">来车</option><option value="bike">自行车</option><option value="person">行人</option>
@@ -1260,11 +1224,49 @@ aside .controls{gap:10px}
 <div id="rearInset" class="mirror" hidden><span>内后视镜</span></div><div id="mirrorL" role="button" aria-label="切换左右外镜俯角" title="点击切换外镜俯角" class="mirror" hidden><span>左镜</span></div><div id="mirrorR" role="button" aria-label="切换左右外镜俯角" title="点击切换外镜俯角" class="mirror" hidden><span>右镜</span></div>
 <div id="hud" class="overlay" hidden></div><div id="hint" class="overlay"></div><div id="alert" hidden></div>
 </div>
-<div class="row viewbar">
- <div class="tabs" id="views" role="group" aria-label="视角"><button data-view="orbit"><kbd>1</kbd>自由视角</button><button data-view="driver"><kbd>2</kbd>驾驶座</button><button data-view="top"><kbd>3</kbd>俯视</button><button data-view="rear"><kbd>4</kbd>倒车影像</button><button id="explore">内饰环视</button></div>
+<div class="row sceneBar">
+<div class="sceneTools">
+ <button type="button" id="sceneToggle" aria-controls="sceneSettings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="uiGlyph"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8Zm4 10h4v6h-4Z"/></svg>场景设置<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ <button id="garageWall" aria-pressed="false" title="在车位线尽头加一面实体墙，切换后从本练习起点开始" hidden><i aria-hidden="true"></i>车位后墙</button>
+ <span id="sceneSummary"></span>
+</div>
  <button id="lines" class="on" aria-pressed="true">辅助线</button>
  <div class="legend" id="legend"></div>
 </div>
+<section id="sceneSettings" aria-label="场景设置" hidden>
+<section id="turnSetup" hidden aria-label="直角转弯设置">
+ <div role="group" aria-label="转弯方向"><b>转向</b>
+  <button data-dir="-1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 16V9Q14 6 11 6H3M7 2L3 6L7 10"/></svg> 左转</button>
+  <button data-dir="1"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 16V9Q4 6 7 6H15M11 2L15 6L11 10"/></svg> 右转</button>
+ </div>
+ <div role="group" id="turnWidths" aria-label="通道宽度"><b>通道宽</b></div>
+ <div role="group" id="turnDistances" aria-label="起步时车头离墙距离"><b>起步距墙</b></div>
+</section>
+<section id="slots" hidden aria-label="邻车位置设置">
+<div id="slotIntro"><div><b id="slotTitle">前后车净距</b> <span id="spaceHint" role="status"></span></div><button id="resetSpace">恢复默认布局</button></div>
+<div id="slotOptions">
+<div id="slotLengths" role="group" aria-labelledby="slotTitle"></div>
+<button id="twins" aria-pressed="false" title="两侧都停放所选车型，例如 RAV4" hidden>两侧同款</button>
+<label id="intrusionLabel">越线<select id="intrusion" title="选择占用车位的邻车。首次选择越线时，净距变为 6.10 米"><option value="none">无</option><option value="both">前后各半</option><option value="front">仅前车</option><option value="rear">仅后车</option></select></label>
+</div>
+</section>
+<div class="scene-vehicles" role="group" aria-label="邻车车型">
+ <label><span id="carLabel">前车</span><select id="car"></select></label>
+ <label id="rearLabel" hidden><span>后车</span><select id="rearCar" title="更换后方车辆并重新开始"></select></label>
+ <button id="visualPicker" title="按车尾图片选择车型">看图选车</button>
+</div>
+<section id="curbSetup" hidden aria-label="侧方邻车距路缘和停放角度">
+ <div id="curbHeader">
+  <label><b>距路缘与角度</b><select id="curbPreset" aria-label="邻车距路缘与角度预设"></select></label>
+  <button id="randomCurb" title="只改变前后车离路缘的距离和停放角度">随机停法</button>
+  <div id="curbSummary" role="status"><span></span><span></span><strong hidden></strong></div>
+  <button id="curbToggle" aria-controls="curbPanel" aria-expanded="false">分别调整 ▾</button>
+ </div>
+ <div id="curbPanel" hidden>
+  <p>按车身外接矩形最近一角算，不含外镜。角度向左调，车尾近。向右调，车头近。松开后重新开始。<button id="curbTop">俯视核对</button></p>
+ </div>
+</section>
+</section>
 <div id="cabHelp">拖动画面环视　·　滚轮或双指缩放　·　双击回正</div>
 <div id="touchRow">
  <button id="touchLeft" aria-label="向左转向">←</button><button id="touchZero">回正</button><button id="touchRight" aria-label="向右转向">→</button>
@@ -11495,12 +11497,14 @@ function drawCurbGuides(){
  }
 }
 function bindSlots(){
- $('sceneToggle').onclick=()=>{
-  const panel=$('sceneSettings');
-  panel.hidden=!panel.hidden;
-  $('sceneToggle').setAttribute('aria-expanded',String(!panel.hidden));
+ function showSettings(open){
+  $('sceneSettings').hidden=!open;
+  $('sceneToggle').setAttribute('aria-expanded',String(open));
   dirty=true
- };
+ }
+ $('sceneToggle').onclick=()=>showSettings($('sceneSettings').hidden);
+ // A direct garage visit can show the parking presets without pushing the pedals off screen.
+ if(location.hash==='#garage'&&matchMedia('(min-width: 1081px) and (min-height: 780px)').matches)showSettings(true);
  bindCurb();
  function openGarage(){
   if(location.hash!=='#garage')return;
