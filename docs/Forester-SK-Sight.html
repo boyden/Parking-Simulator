@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -287,6 +287,519 @@ dialog .actions{margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
  #sightLab #sightSectionLabel{font-size:10px}
 }
 </style>
+<style>/* One language and units picker across all entry points. */
+button.prefSwitch,#cityHUD button.prefSwitch,#cabTop button.prefSwitch{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ flex:none;font:600 12px/1.25 system-ui;letter-spacing:0;white-space:nowrap;
+ padding:8px 10px;background:transparent;color:var(--ui-selected-ink);
+ border:1px solid var(--ui-selected-border);border-radius:9px;cursor:pointer
+}
+button.prefSwitch:hover{background:var(--ui-selected)}
+.prefSwitch svg{flex:none}
+.headBtns .prefSwitch,#cityHUD button.prefSwitch,#cabTop button.prefSwitch{color:#e4eff7;border-color:#45637b}
+#cabTop button.prefSwitch,#cityHUD button.prefSwitch{padding:6px}
+#cityHUD .prefSwitch span,#cabTop .prefSwitch span{display:none}
+.mapHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 8px}
+#foresterPrefs{
+ width:min(370px,calc(100vw - 28px));margin:auto;padding:20px;box-sizing:border-box;
+ background:white;color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:18px;
+ font:14px/1.4 system-ui;box-shadow:0 12px 64px #091f2f45
+}
+#foresterPrefs::backdrop{background:#091f2f80}
+#foresterPrefs form{display:block;margin:0}
+#foresterPrefs .prefTitle{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+#foresterPrefs fieldset{border:none;margin:14px 0 0;padding:0;min-width:0}
+#foresterPrefs legend{font-size:13px;font-weight:600;color:var(--ui-muted);padding:0;margin-bottom:6px}
+#foresterPrefs fieldset>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#foresterPrefs button{display:block;padding:11px 4px;background:#f4f6f8;color:var(--ui-ink);font:600 14px/1.4 system-ui;cursor:pointer;border:1px solid var(--ui-line);border-radius:10px;white-space:normal}
+#foresterPrefs button[value=close]{font-size:20px;line-height:30px;padding:0;width:32px;border:none}
+#foresterPrefs button small{display:block;margin-top:3px;font:500 11px/1.35 system-ui;color:inherit}
+#foresterPrefs button[aria-pressed=true]{background:var(--ui-selected);color:var(--ui-selected-ink);border-color:var(--ui-primary);box-shadow:inset 0 0 0 1px var(--ui-primary)}
+#foresterPrefs button:hover{border-color:var(--ui-primary)}
+#foresterPrefs button.prefDone{width:100%;margin-top:20px;background:var(--ui-primary);color:#fff;border-color:transparent}
+#foresterPrefs button:focus-visible{outline:3px solid var(--ui-sky);outline-offset:2px}
+:lang(en) .copy h1{letter-spacing:-.035em}
+:lang(en) .copy p{font-size:clamp(14px,1.25vw,17px);line-height:1.6}
+:lang(en) .copy .action{white-space:nowrap}
+:lang(en) #hint.crossing:after{content:"Over the centerline · Check oncoming traffic"}
+:lang(en) #practiceTabs select{max-width:120px}
+:lang(en) #sceneSummary{font-size:12px}
+:lang(en) #sceneToggle{gap:5px}
+:lang(en) .controls.card{min-width:0}
+:lang(en) .controls .readout,:lang(en) .controls small{font-size:12px}
+:lang(en) #bars>div{min-width:0;overflow-wrap:anywhere}
+:lang(en) #stats>div{min-width:0;overflow-wrap:anywhere}
+:lang(en) #inch{gap:4px}
+:lang(en) #inch>*{min-width:0;padding-inline:5px;font-size:12px}
+:lang(en) #manualHead{font-size:15px}
+:lang(en) #legend{flex-wrap:wrap}
+:lang(en) #status{font-size:12px}
+:lang(en) #sim:not(.large) #views button{padding-inline:8px}
+:lang(en) #bostonOpen{font-size:11px}
+:lang(en) #slotLengths button{font-size:11px}
+:lang(en) #modes button{font-size:13px;padding-inline:8px}
+:lang(en) #cabTop h1{gap:9px}
+:lang(en) #hint{max-width:75%;white-space:normal}
+:lang(en) .headerActions{gap:10px}
+:lang(en) #sightLab button{white-space:normal}
+:lang(en) #contactBtn{white-space:normal}
+@media(max-width:1550px){
+ html:lang(en) .headBtns button:not(.prefSwitch){width:36px;height:35px;padding:0;border:1px solid #40617c}
+ html:lang(en) .headBtns button:not(.prefSwitch) span{display:none}
+}
+@media(max-width:1359px){
+ .headBtns button.prefSwitch{padding:0}
+}
+@media (min-width:791px) and (max-width:1210px){
+ html:lang(en) body>header{flex-wrap:wrap;padding-block:8px;gap:7px}
+ html:lang(en) #modes{order:4;flex-basis:100%;justify-content:space-between}
+ html:lang(en) .headBtns{margin-left:auto}
+ html:lang(en) #modes button{flex:1;padding:6px 4px}
+ html:lang(en) #sim:not(.large) .practiceBar{padding-block:6px;gap:4px}
+ html:lang(en) #practiceTabs{flex:1 0 100%;justify-content:center}
+ html:lang(en) #manualHead{font-size:13px}
+ html:lang(en) #guided,html:lang(en) #undo{font-size:11px;padding-inline:4px}
+ html:lang(en) .drives button,html:lang(en) .turns button{padding-inline:3px;font-size:12px}
+ html:lang(en) #inch>*{font-size:11px;padding-inline:3px}
+}
+@media(max-width:950px){
+ html[data-page=home] nav{gap:14px}
+ html[data-page=sight] header .wrapPage{flex-wrap:wrap}
+ html[data-page=sight] nav{order:3;flex-basis:100%;justify-content:space-between}
+ .headerActions .prefSwitch span{display:none}
+ .headerActions .prefSwitch{padding:7px}
+}
+@media(max-width:790px){
+ html:lang(en) #sim:not(.large) #views button{padding-inline:5px}
+ html:lang(en) #modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ html:lang(en) #modes button{font-size:12px;padding:6px 1px;white-space:normal;line-height:1.25}
+ html:lang(en) #modes button:last-child{grid-column:auto}
+ html:lang(en) #modes button:last-child:nth-child(7){grid-column:span 2}
+ html:lang(en) #practiceTabs button,html:lang(en) #practiceTabs select{font-size:12px;padding-inline:4px}
+ html:lang(en) #sim .sceneBar #legend{font-size:11px;flex-wrap:wrap;gap:4px 9px}
+ html:lang(en) #look{max-width:85%;flex-wrap:wrap;justify-content:center}
+ html:lang(en) #look button{font-size:11px;padding:5px 4px}
+ html:lang(en) #touchRow button{font-size:12px;padding-inline:2px}
+ html:lang(en) #cabTop h1>span{display:none}
+}
+@media(max-width:610px){
+ html[data-page=home] nav{gap:10px;font-size:13px}
+ html[data-page=home] nav .icon{display:none}
+ html[data-page=home] .prefSwitch{padding:7px}
+ html[data-page=home] .prefSwitch span{display:none}
+ html:lang(en) .brandbox .brand{font-size:13px}
+ html:lang(en) #bostonOpen{font-size:10px;max-width:130px}
+ html:lang(en) #cityQuick{font-size:11px;padding-inline:5px}
+ html:lang(en) #cityQuick:before{display:none}
+ html:lang(en) #sim:not(.large) #views button{font-size:12px;padding-inline:3px}
+ html:lang(en) #sim #sceneToggle{font-size:12px;padding:6px}
+ html:lang(en) #garageWall{font-size:11px;padding-inline:4px}
+ html:lang(en) #sceneSummary{font-size:11px}
+ html:lang(en) .headerActions{gap:6px}
+ html:lang(en) #sightLab button{line-height:1.25}
+ html:lang(en) .headerActions a,html:lang(en) #backupOpen{font-size:11px}
+ html:lang(en) .headerActions .prefSwitch{padding:5px}
+ html:lang(en) #sightLab #sightSteps{flex-wrap:wrap}
+ html:lang(en) #sightLab .slSlider label{white-space:normal}
+ html:lang(en) .cityTop .cityBar button{font-size:11px;padding-inline:4px}
+ html:lang(en) .cityTop .cityBar button kbd{display:none}
+ html:lang(en) .cityActions button{white-space:normal}
+}
+@media(max-width:430px){
+ html[data-page=home] nav{font-size:12px;gap:7px}
+ html[data-page=home] .brand{font-size:15px;gap:6px}
+ html:lang(en) .copy h1{font-size:clamp(25px,7.7vw,31px)}
+ html:lang(en) .copy .action{font-size:12px;gap:5px;padding-inline:7px}
+ html:lang(en) #garageWall:not([hidden])+#sceneSummary{display:none}
+ html:lang(en) #modes button{font-size:11px}
+ html:lang(en) #sceneToggle .uiGlyph{display:none}
+ html[data-page=sight] .brand svg{display:none}
+ html[data-page=sight] .brand h1{font-size:13px}
+ html[data-page=sight] nav{gap:3px}
+ html[data-page=sight] nav a{font-size:11px;white-space:normal;text-align:center}
+}
+@media(max-width:375px){
+ html[data-page=home] .brand svg{width:24px}
+ html[data-page=home] .brand{font-size:13px}
+ html[data-page=home] nav{font-size:11px;gap:6px}
+ html[data-page=home] .prefSwitch{padding:4px}
+ .headBtns button.prefSwitch{width:28px}
+ html:lang(en) .brandbox .brand{font-size:12px}
+ html:lang(en) #bostonOpen{max-width:108px}
+ html:lang(en) #cityQuick{font-size:10px;padding-inline:3px}
+ html:lang(en) #sim:not(.large) #views button{font-size:11px}
+ html:lang(en) #practiceTabs button,html:lang(en) #practiceTabs select{font-size:11px}
+ html:lang(en) .cityTop .cityBar button{font-size:10px;padding-inline:3px}
+}
+html:lang(en) #bars>div b{display:block;white-space:nowrap}
+html:lang(en) #slotLengths button{overflow-wrap:anywhere}
+html:lang(en) #sightLab #checkRows button{min-width:0;padding-inline:3px}
+html:lang(en) #sightLab .tableScroll{max-width:100%;overflow:auto}
+@media(max-width:720px){
+ html #cityHUD .cityBottom{max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html #cityHUD .cityPedals{max-width:100%;box-sizing:border-box}
+ html #cityHUD .cityFeet{gap:3px}
+ html #cityHUD .cityFeet button[data-key]{padding:10px clamp(3px,1.6vw,10px);font-size:12px;min-width:0}
+ html #cityHUD .cityFeet #cityShift{min-width:0}
+ html #cityHUD #cityShift b{font-size:11px;padding-inline:3px}
+ html #cityHUD #cityShift small{font-size:9px}
+ html:lang(en) #cityHUD.inCabin .cityActions{max-width:60vw;min-width:0}
+ html:lang(en) #cityHUD.inCabin .cityActions button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ html:lang(en) #cityHUD .cityTop .cityBar button{font-size:11px;padding-inline:4px}
+}
+@media(max-width:370px){
+ html #cityHUD .cityFeet button[data-key]{font-size:11px;padding-inline:4px}
+ html #cityHUD .cityStreet{padding-inline:5px}
+ html #cityHUD .cityTop .cityBar button{padding-inline:3px;font-size:10px}
+ html #cityHUD .cityTop #citySound,html #cityHUD .cityTop .prefSwitch{padding:5px 3px}
+ html:lang(en) #sim:not(.large) #touchRow button{font-size:11px}
+ html:lang(en) #sightLab #checkRows button{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+}
+html #cityHUD .cityBottom .cityActions button#cityNearby{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+html[data-page=sight] #sightLab #checkRows button{padding:5px 3px}
+html[data-page=sight] #sightLab #verify .tableScroll{max-width:100%;overflow-x:auto}
+@media(max-width:380px){
+ html:lang(en) .brandbox .brand{font-size:11px}
+ html:lang(en) body>header{column-gap:3px;padding-inline:6px}
+ html:lang(en) .headBtns{gap:3px}
+ html:lang(en) #cityQuick{font-size:10px;padding:7px 3px}
+ html:lang(en) #modes button{font-size:10px}
+}
+
+@media(max-width:390px){
+ html[data-page=sight] #sightLab #verify table{table-layout:fixed;white-space:normal}
+ html[data-page=sight] #sightLab #verify :is(th,td){text-align:center;white-space:normal;padding:6px 1px;line-height:1.25}
+ html[data-page=sight] #sightLab #verify th:first-child{width:22%}
+ html[data-page=sight] #sightLab #checkRows button{padding:3px 0;max-width:100%;white-space:normal;font-size:10.5px;line-height:1.25}
+}
+</style>
+<script>// Presentation-only adapter for the shared offline simulator and the Pages UI.
+window.skLocale = (() => {
+  'use strict';
+  const lexicon = {"Forester SK · 三维停车练习场":"Forester SK · Parking Simulator","Forester 三维停车练习场 · 邻车占位与三视图":"Forester 3D Parking Simulator · Parking Layouts and Vehicle Views","驾驶座视线测试 · Forester SK":"Driver sight lines · Forester SK","Mission Hill · HMS 停车地图":"Mission Hill · HMS Parking Map","返回练习首页":"Back to home","‹ 三维停车练习场":"‹ Parking Simulator","‹ 练习首页":"‹ Home","练习首页":"Home","辅助工具":"Tools","停车地图":"Parking map","操作指南":"Guide","三维停车练习场":"Parking Simulator","切换驾驶座、俯视和倒车影像，":"Compare driver, overhead and rear camera views.","练习判断车距，找到合适的转向时机。":"Learn to judge gaps and time your turns.","开始停车练习":"Start parking","地图驾驶":"City drive","专项练习":"More exercises","地库入库":"Garage parking","观察倒车影像，判断车尾与墙的距离。":"Use the rear camera to judge the gap between the bumper and the wall.","直角转弯":"90° turn","沿墙慢速右转，观察内侧后轮的轨迹。":"Turn right slowly and watch how close the inside rear wheel gets to the wall.","眼点测距":"Sight lines","调整驾驶坐姿，测量车头遮挡的范围。":"Adjust your seat to see how much of the road the hood hides.","内饰环视":"Cabin","从驾驶座转头查看后视镜、立柱和仪表。":"Check the mirrors, pillars and gauges from the driver’s seat.","仅供模拟练习，车距和视线数据未经实车标定。":"For practice only. Clearances and sight lines have not been verified on a real vehicle.","模型来源与说明":"Credits and notes","关闭":"Close","停车练习":"Parking practice","按住":"Hold","前进、":"to drive forward or ","倒车，松开就停。用":"to reverse. Release to stop. Use","转向，按":"to steer and press","空格":"Space","回正。也可以使用屏幕上的方向盘和行驶按钮。":"to center the wheel. You can also use the on-screen steering and driving controls.","切换视角":"Switch views","用":"Press","看车外，":"for an outside view, ","回到驾驶座，":"for the driver’s seat, ","切到俯视，":"for an overhead view and ","看倒车影像。":"for the rear camera.","从波士顿 Francis St 出发。用方向键驾驶，按":"Start on Francis St in Boston. Use the arrow keys to drive and press","换挡。地图驾驶时":"to shift gears. In city driving, press","用于刹车。按":"to brake. Press","选目的地，按":"to choose a destination and","返回练习场。":"to return to parking practice.","首次打开":"Getting started","请使用支持 WebGL 和 gzip 解压的新版浏览器。进入三维场景后会按需下载模型。视线测试记录保存在当前浏览器，可在眼点测距页备份。":"Use a recent browser with WebGL and gzip support. The simulator downloads 3D models as needed. Your sight line tests stay in this browser. You can back them up on the Sight lines page.","练习以美版 2021 Forester Premium 为参考。首页车辆图基于":"The simulator uses the US-market 2021 Forester Premium as its reference. The cover image is based on a model by","的":"of the","，调整比例、配色、材质和灯光后用 Blender 渲染。作者标注":". We adjusted the scale, colors, materials and lighting, then rendered the image in Blender. The creator lists the license as","。":".","车模与街道":"Vehicles and streets","在练习场选择「车模与配色」，展开「全部车模与作者」可查看资料。波士顿地图使用公开街道及停车标志数据，车位和道路按练习需要近似重建。":"In parking practice, open Car & paint and expand the list of models and creators for details. The Boston map uses public street and parking sign data. Roads and parking spaces are approximate. ","查看停车地图和来源":"View the parking map and sources","使用范围":"Limitations","本站为独立练习项目，未获车厂或地图所示机构背书。模型的上游权利未经独立核实。请勿以模拟距离判断实车停车安全或停车许可。":"This independent project has no endorsement from automakers or institutions shown on the map. Rights to the original models have not been independently verified. Do not use simulated distances to decide whether real-world parking is safe or permitted.","正在载入驾驶舱…":"Loading cabin…","请使用支持 gzip 解压的新版浏览器。":"Please use a recent browser with gzip support.","驾驶舱资源请求失败 (HTTP":"Could not download cabin data (HTTP",")。":").","驾驶舱数据不完整。":"The cabin data is incomplete.","重新加载":"Reload","驾驶舱未能加载。":"The cabin failed to load. ","驾驶座视线测试":"Driver sight lines","测试页面导航":"Sight-line test navigation","实车对照":"Compare","几何自检":"Geometry check","复测记录":"Saved tests","备份与恢复":"Backup & restore","带入练习 ↗":"Use in practice ↗","练习场已送来一组测量。载入前会自动备份当前进度。":"A measurement is ready to import from parking practice. Your current work will be backed up before it loads.","保留当前":"Keep current","载入测量":"Load measurement","实时测量":"Live measurements","常用测试":"Presets","墙脚 6.65 m":"Wall base 6.65 m","近墙 4 m":"Near wall 4 m","路缘 15 cm":"Curb 15 cm","标杆 70 cm":"Post 70 cm","正在载入":"Loading…","保存测试":"Save test","正在查看保存的测试。复现前的进度已单独保留。":"You’re viewing a saved test. Your previous work is saved separately.","回到复现前":"Return to draft","一键复测":"Run again","观测方向":"Direction","墙脚":"Wall base","表中为前杠到测点的临界距离。自检在每个临界点前后 1 厘米各发出一条射线，核对机盖遮挡。点数值可在上方还原该测点。座舱遮挡另在预览中检查。":"Each value is the distance from the front bumper where the target first clears the hood. The check casts a ray 1 cm on either side of that threshold. Select a value to see the target above. The preview checks for obstructions inside the cabin separately.","每次打开都会用当前模型重算已保存的测试。原始数据保持不变，正差值代表现在需要离得更远。":"Each time you open this page, the current model recalculates your saved tests and keeps the original results. A positive change means you now need to be farther away to see the target.","还没有保存的测试。点「保存测试」给当前设置和实测数据留一份记录。":"No saved tests yet. Select “Save test” to keep your current settings and measurements.","名称与保存时间":"Name and date saved","眼高 / 测点高度":"Eye / target height","原临界距":"Original threshold","本次复测":"Current result","变化":"Change","操作":"Actions","平地测量采用练习舱机盖与座舱模型。后视镜为静态示意。默认眼点和机盖轮廓含估算，需要个人实测校准。":"This test uses the simulator’s hood and cabin on level ground. The mirrors show static images. The default eye position and hood profile are estimates. Calibrate them with your own measurements.","驾驶舱改编自":"Cabin adapted from a model by","，按":", licensed under","使用。已调整尺寸、座椅、镜面与仪表。":". The dimensions, seats, mirrors and instruments have been adjusted.","保存本次测试":"Save this test","测试名称":"Test name","包含眼点、镜头、墙距、测量方向、各高度实测和当前临界距离。":"Saves your eye position, camera settings, wall distance, viewing direction, measurements at each height and the current visibility threshold.","取消":"Cancel","确认保存":"Save","导出当前进度和全部复测记录。更换浏览器、移动文件或清除浏览数据前，请先保留 JSON 备份。":"Export your current work and all saved tests. Keep a JSON backup before switching browsers, moving files or clearing browsing data.","导出全部备份":"Export backup","选择备份文件":"Choose backup","确认恢复":"Restore","删除测试记录":"Delete saved test","确认删除":"Delete","此测试页需要浏览器开启 JavaScript。":"Enable JavaScript to use this test.","此离线测试页需要浏览器开启 JavaScript。":"Enable JavaScript to use this offline test.","Forester SK　·　平地标尺墙":"Forester SK · Measuring wall on level ground","平地标尺墙":"Measuring wall on level ground","独立测试页 ↗":"Full test ↗","应用到驾驶座":"Apply to driver view","驾驶座视角，点击墙面可选择测量方位":"Driver’s view. Select a point on the wall to choose a direction.","隐藏标记":"Hide markers","显示标记":"Show markers","对准测点":"Aim at target","机盖切点":"Hood tangent","目标投影":"Projected target","视线剖面示意":"Sight-line profile","从眼点经过机盖切点到标尺墙的纵向剖面":"Side view of the line of sight from the driver’s eye, over the hood and onto the measuring wall","机盖遮挡临界距离":"Visibility threshold","墙面被遮高度":"Hidden wall height","目标相对临界线":"Offset from threshold","测量位置":"Target position","复现 6.65 m":"Try 6.65 m","观测方位":"Viewing direction","机盖左峰":"Left peak","正前方":"Ahead","画面中央":"Center","机盖右峰":"Right peak","自选方位":"Custom angle","测点高度":"Target height","路缘 15":"Curb 15 cm","标杆 70":"Post 70 cm","前杠到墙":"Bumper to wall","前杠到墙，米":"Front bumper to wall (m)","移至临界点":"Threshold","驾驶员眼点":"Eye position","默认眼点":"Default","读入驾驶座":"Use driver view","还原本次眼点":"Reset view","转头、俯仰和屏幕视野":"Head angle, tilt and field of view","正对平面屏幕中心时，可按实际观看尺寸计算水平视野。请量驾驶座三维画面的宽度，侧栏不计入。":"Face the center of a flat screen to calculate your horizontal field of view. Measure the width of the 3D driving view without the sidebar.","画面宽 cm":"View width (cm)","眼到屏幕 cm":"Eye to screen (cm)","采用":"Apply","导出 CSV":"Export CSV","模拟临界距":"Simulated threshold","实测 cm":"Measured (cm)","模拟 − 实测":"Simulated − measured","填入测点刚露出机盖时到前杠的纵向距离。正值表示模拟中需要离得更远。按方位分别记录，CSV 导出当前方位。":"Enter the distance straight ahead from the front bumper when the target first clears the hood. A positive difference means the target must be farther away in the simulation. Measurements are grouped by direction. The CSV covers the current direction. ","临时测量会在关闭网页后清除。可用上方「独立测试页」带入本次测量并保存。":"Temporary measurements disappear when you close the page. Open “Full test” above to carry them over and save them.","拟合眼高所用的实测点":"Measured target for estimating eye height","用此点估算眼高":"Estimate eye height","2019 款森林人实测 ↗":"2019 Forester visibility test ↗","在座椅最低时，70 cm 桩桶的临界距离为 3.10 m。该测试未给出驾驶员眼点，无法据此推算墙脚距离。":"With the seat at its lowest setting, a 70 cm cone became visible at 3.10 m. The test did not report the driver’s eye position, so it cannot establish when the wall base becomes visible.","怎样核对物理关系":"How the geometry works","眼点按瞳孔位置计算。正前方沿驾驶员视线平行车身，画面中央随转头改变。左右峰取各半边机盖最挡视线的方向。点击预览图可以选定方位。":"The eye position is measured at the pupil. “Ahead” looks parallel to the car’s centerline. “Center” follows the direction you turn your head. The left and right peaks are the directions where each half of the hood blocks the most of your view. Select a point in the preview to choose a direction.","几何计算取练习舱机盖三角网的最高遮挡线，再用三维射线检查有没有穿过机盖。另查座舱遮挡和画面边界。剖面向车身纵向投影，纵横比例不同，距离从前杠平面算起。所有档位都使用同一面垂直标尺墙，路缘和标杆仅表示取样高度。":"The model finds the highest line blocked by the hood mesh, then casts a 3D ray to check whether it hits the hood. It checks the cabin and screen edges separately. The side view projects the line along the length of the car, with different horizontal and vertical scales. Distances start at the front bumper. Every preset uses the same vertical wall. The curb and post specify target heights only.","默认眼点和机盖形状含估算。模型自检只能核对几何，实车偏差要用同一坐姿、同一方向的独立测量评估。临界距离仅描述遮挡，不能当作起转点或停车安全线。":"The default eye position and hood shape are estimates. The self-check verifies geometry only. To assess real-world error, take independent measurements in the same seat position and direction. The threshold describes visibility only. Never use it to decide when to turn or where to stop.","眼点测距页面启动失败。请使用支持 WebGL 的浏览器，开启硬件加速后重新打开此文件。":"The sight-line test couldn’t start. Use a browser with WebGL, enable hardware acceleration and reopen the page.","眼睛离地":"Eye height","眼睛距前杠":"Eye to front bumper","偏离中线向左":"Left of center","水平视野":"Horizontal FOV","俯仰（负值向上）":"Tilt (negative is up)","转头（负值向左）":"Head turn (negative is left)","目标在画面外":"Target off screen","切点在画面外":"Tangent off screen","垂直相差":"Vertical gap","仰视":"Up","俯视":"Top","眼点":"Eye","墙":"Wall","切点":"Tangent","前杠":"Front bumper","左":"Left","右":"Right","视角影响投影大小。固定方位上的机盖临界距离不变。":"The camera angle changes the apparent size. The visibility threshold stays the same for a fixed direction.","视线相对车头":"Angle from straight ahead","测点离地":"Height above ground","6.65 m 示例沿用当前眼点，转头左 4.9°，俯视 10.2°。":"This 6.65 m example keeps your eye position and turns the view 4.9° left and 10.2° down.","已读入当前墙距。调整标尺墙不会移动车辆。":"Current wall distance loaded. Moving the measuring wall leaves the car in place.","已将前车净距换成等距标尺墙。车牌内缩未计入。":"The wall is at the same distance as the car ahead. This excludes the license plate recess.","独立标尺墙。调整墙距不会移动车辆。":"The measuring wall moves independently of the car.","已还原本次打开时的眼点和视角。":"Restored the eye position and view from the start of this session.","已读入打开测距前的眼点和视角。":"Restored the eye position and view you used before opening this test.","此方向超出机盖范围，请在机盖上方选点。":"This direction misses the hood. Select a point above it.","墙距沿车身纵向测量，从前保险杠算起。":"Wall distance is measured straight ahead from the front bumper.","独立标尺墙。练习车辆仍在原位。":"Only the measuring wall moved. The car stayed in place.","请输入 0 到 30 米，当前仍显示上次有效距离。":"Enter a distance from 0 to 30 m. The last valid distance is still shown.","水平视野 = 2 × arctan(画面宽 ÷ 两倍观看距离)":"Horizontal FOV = 2 × arctan(view width ÷ (2 × viewing distance))","对应水平视野":"Horizontal FOV","只改变画面比例，眼点不动。":" Only the image scale changes. Your eye position stays the same.","超出模拟器 30° 到 116° 范围。":" Outside the simulator’s 30° to 116° range.","无盲区":"No blind spot","cm 测点":"cm target","请先填入实测值":"Enter a measurement first","固定前后、左右位置和观测方位，调整等效眼高。":"Adjusts eye height while keeping the horizontal position and viewing direction fixed.","已用":"Used the","cm 测点估算眼高":"cm target to estimate an eye height of","cm。请用另一高度独立复核。":"cm. Check with a separate measurement at another height.","超出此方位的眼高调节范围，请核对单位、测点和眼睛到前杠的距离。":"Eye height is out of range for this direction. Check the units, target and distance from your eyes to the front bumper.","等效眼高按 0.5 cm 取整。":"Estimated eye height is rounded to the nearest 0.5 cm. ","请用另一高度的实测复核。":"Verify it with a measurement at another height.","点「应用到驾驶座」才会保留。":"Select “Apply to driver view” to keep this setting.","中线上":"On centerline","眼高":"Eye height","cm。临界距下方标出该点相对车身中线的位置，便于对准同一方向。":"cm. The offset from the car’s centerline appears below each threshold so you can align the target in the same direction.","未测":"—","厘米高度的实测临界距离，厘米":"cm target, measured threshold distance (cm)","眼高_cm":"eye_height_cm","眼距前杠_cm":"eye_to_front_bumper_cm","眼偏左_cm":"eye_left_of_center_cm","方位_右正_度":"bearing_right_positive_deg","测点高_cm":"target_height_cm","模拟临界距_cm":"simulated_threshold_cm","实测_cm":"measured_cm","模拟减实测_cm":"simulated_minus_measured_cm","标尺墙距_m":"wall_distance_m","该点机盖遮挡":"hood_visibility","用于拟合眼高":"used_to_fit_eye_height","临界点距车身中线_右正_cm":"threshold_offset_right_positive_cm","前杠外无盲区":"No blind spot beyond bumper","相切":"Tangent","遮挡":"Blocked","未挡":"Clear","是":"Yes","否":"No","眼点测距-":"Sight-lines-","原方向已越过机盖边缘，已调整到最近的可测方位。":"The previous direction missed the hood. Switched to the nearest measurable direction.","此方位没有有效的机盖截面。":"No valid hood profile in this direction.","测点在车身中线上":"Target on centerline","测点在车身中线左":"Target offset · Left","测点在车身中线右":"Target offset · Right","测点在车身":"Target ","中线":"Centerline","远":"Farther by","近":"Closer by","不足 0.1":"under 0.1","与机盖相切":" aligns with the edge of the hood","被机盖挡住":" is hidden by the hood","被座舱挡住":" is hidden by the cabin","在画面外":" is off screen","刚露出，画面间隙不足 1 像素":" is just visible, less than 1 px clear","可见":" is visible","射线与计算不一致，请勿用作参照":"Ray and calculation disagree. Do not rely on this result.","处在遮挡边界":"At the visibility threshold","机盖计算与三维射线一致":"3D ray matches the hood calculation","，另有座舱遮挡":". The cabin also blocks the view","，目标在画面外":". The target is off screen","机盖切点在前杠后":"The hood tangent point is","cm，高":"cm behind the front bumper at a height of","cm。每向前 1 m，临界视线下降":"cm. For every 1 m forward, the limiting sight line drops","cm。临界距离 = (眼高 − 测点高) ÷":"cm. Threshold distance = (eye height − target height) ÷","− 眼点到前杠距离，长度均以米计。":"− eye-to-bumper distance. All lengths in this formula are in m.","无效的测量数据":"Invalid measurements","超出机盖测量范围":"Outside the hood measurement area","异常":"Mismatch","在临界距离查看":"View at threshold","相符":"matched","已核对 · 眼高":"checked · Eye height","cm，眼点距前杠":"cm, eye to front bumper","cm，向左偏":"cm, left of center","当前方位或高度有测点不适用，已略过。":" Some points don’t apply in this direction or at this height and were skipped.","实测跟随本页进度保存。可用「备份与恢复」导出所有方向。":"Measurements are saved with your work. Use “Backup & restore” to export every direction.","模型版本":"Model version","切换到已记录的实测方位":"Select a direction with saved measurements","仅本页保留":"This tab only","请导出备份保存进度。":"Export a backup to save your work.","另一窗口已更新记录，为防止覆盖，本窗口已暂停自动保存。":"Another window updated the records. Autosave is paused here to avoid overwriting those changes.","已保存在本机":"Saved locally","浏览器暂时无法写入本地记录。":"The browser can’t save local records right now.","查看已测方位…":"Recorded directions…","已移至所选方向和高度的临界点。":"Moved to the visibility threshold for the selected direction and height.","无法复测":"Unavailable","小于 0.1 cm":"Under 0.1 cm","复现":"Replay","已复现「":"Replaying “","」。调整不会改写已保存的记录。":"”. Changes won’t overwrite the saved test.","删除":"Delete","确定删除「":"Delete “","」？当前测量不会改变。":"”? Your current measurement will stay the same.","恢复前的进度":"Work before restore","备份恢复前的原进度":"Original draft before restore","已载入进度，原有测试记录已保留。":"Your work has loaded. Existing tests have been kept.","已恢复上次的眼点、测点和墙距。":"Restored your last eye position, target and wall distance.","已恢复上次进度":"Restored last session","点击画面选择方向，或使用滑块微调。":"Click the view to choose a direction. Use the slider to fine-tune it.","无法读取本地记录，原记录未改动。":"Couldn’t read local records. The original records are unchanged.","已带入练习场的本次测量。":"Loaded your current measurement from parking practice.","练习场测量参数不完整，已保留原有进度。":"The measurement from practice was incomplete. Your previous work has been kept.","已回到复现前的进度。":"Your previous work has been restored.","已切换到":"Switched to ","，沿用当前眼点。":" with the same eye position.","已切换到记录实测值时的方向。":"Restored the direction used for this measurement.","cm，临界距离":"cm, visibility threshold","已加入复测记录「":"Saved test “","」。":"”.","Forester-视线测试-":"Forester-Sight-Lines-","将恢复当前测量并合并":"This will restore the measurement and merge","条记录。已有记录会保留。":"saved tests. Existing tests will be kept.","备份格式或参数无效。现有进度和记录未改动。":"The backup format or settings are invalid. Your work and records are unchanged.","° · 俯视":"° · Down","° · 仰视":"° · Up","视线测试":"Sight-line tests","将恢复当前测量并合并 1 条记录。已有记录会保留。":"This will restore your measurement and merge one saved test. Existing records will be kept.","将恢复当前测量并合并 0 条记录。已有记录会保留。":"This will restore your measurement and keep all existing tests.","远 不足 0.1":"Farther by less than 0.1","近 不足 0.1":"Closer by less than 0.1","°。只改变画面比例，眼点不动。":"°. Only the image scale changes. Your eye position stays the same.","°。超出模拟器 30° 到 116° 范围。":"°. Outside the simulator’s 30° to 116° range.","cm。":"cm.","墙脚与机盖相切":"The base of the wall aligns with the edge of the hood","墙脚被机盖挡住":"The hood blocks the base of the wall","墙脚被座舱挡住":"The cabin blocks the base of the wall","墙脚在画面外":"The base of the wall is off screen","墙脚刚露出，画面间隙不足 1 像素":"The wall base is just visible, less than 1 px clear","墙脚可见":"The base of the wall is visible","微调 10 cm":"10 cm","微调 5 cm":"5 cm","微调 2 cm":"2 cm","左车压线":"Left over","右车压线":"Right over","低速几何模拟 · 牌高与遮挡距离未经实车验证，不能据此判断停车安全。行人和车流按预设路线移动，未模拟实际制动或感应器。请勿在驾驶时操作。":"For practice only. Plate heights and visibility estimates are unverified. Traffic and pedestrians follow preset paths. Brakes and sensors are simplified. Do not use while driving.","地图 · Mission Hill / HMS ▾":"Boston map ▾"};
+  const scope = 'sight';
+  const key = 'forester.preferences.v1';
+  const url = new URL(location.href);
+  const stored = () => {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+  };
+  const prefs = stored();
+  let language = (url.searchParams.get('lang') || prefs.language) === 'zh' ? 'zh' : 'en';
+  let units = (url.searchParams.get('units') || prefs.units) === 'metric' ? 'metric' : 'us';
+  const root = document.documentElement;
+  function mark() {
+    root.lang = language === 'en' ? 'en' : 'zh-CN';
+    root.dataset.units = units;
+    root.dataset.page = scope;
+  }
+  mark();
+  // The simulation, route keys, saved measurements and exported data stay in SI.
+// Apply US customary units only when rendering a value for the driver.
+function displayUnits(text, us) {
+  if (!us) return text;
+  const short = (n, digits) => String(Number(n.toFixed(digits)));
+  const measurement = /([−+-]?\d+(?:\.\d+)?(?:\s*(?:×|–|~|至|\/|、|,\s+)\s*[−+-]?\d+(?:\.\d+)?)*)[ \u00a0]*(km\/h|m\/s|km|mm|cm|m|公里每小时|公里|千米|毫米|厘米|米)(?![A-Za-z/])/g;
+  const result = text.replace(measurement, (_, sequence, unit) => {
+    const isSpeed = unit === 'km/h' || unit === '公里每小时' || unit === 'm/s';
+    const maxValue = Math.max(...sequence.match(/\d+(?:\.\d+)?/g).map(Number));
+    let scale, label, digits = 2;
+    if (isSpeed) {
+      scale = (unit === 'm/s' ? 3.6 : 1) / 1.609344;
+      label = 'mph';
+      digits = 1;
+    } else if (unit === 'km' || unit === '公里' || unit === '千米') {
+      scale = 1 / 1.609344;
+      label = 'mi';
+    } else if (unit === 'cm' || unit === '厘米' || unit === 'mm' || unit === '毫米') {
+      scale = 1 / (unit === 'cm' || unit === '厘米' ? 2.54 : 25.4);
+      label = 'in';
+    } else if (maxValue >= 160.9344) {
+      scale = 1 / 1609.344;
+      label = 'mi';
+    } else if (maxValue > 0 && maxValue < 0.3048) {
+      scale = 1 / 0.0254;
+      label = 'in';
+    } else {
+      scale = 1 / 0.3048;
+      label = 'ft';
+    }
+    return sequence.replace(/\d+(?:\.\d+)?/g, part => short(Number(part) * scale, digits)) + ' ' + label;
+  });
+  // Units on their own occur next to inputs and in table headers.
+  return result.replace(/\bin (?:cm|mm)\b/g,'in inches').replace(/\bkm\/h\b/g,'mph').replace(/\bkm\b/g,'mi')
+    .replace(/\b(?:cm|mm)\b|厘米|毫米/g,'in').replace(/(^|[ (（,，])m(?=$|[)）.,，。])/g,'$1ft')
+    .replace(/([（，])米(?=[）]|$)/g,'$1ft');
+}
+
+  function setupNumberFields(isUS) {
+  const selector = '#sightD, #fitGap, #checkH, #checkD, #sightWidth, #sightOffset, #sightRows input[type="number"]';
+  const controls = new WeakMap();
+  const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+
+  function bind(field) {
+    const metres = field.id === 'sightD';
+    const scale = metres ? 0.3048 : 2.54;
+    // Keep the original value, constraints and number-input validation offscreen.
+    // Only this field's native editor shows the selected display unit.
+    const metric = field.cloneNode(false);
+    metric.value = field.value;
+    let us = false;
+    let typedUS = null;
+
+    function paint() {
+      let value = metric.value;
+      if (us && value !== '') {
+        value = typedUS ?? String(Number((metric.valueAsNumber / scale).toFixed(3)));
+      }
+      if (native.get.call(field) !== value) native.set.call(field, value);
+    }
+
+    // The simulator reads/writes SI, including when restoring a saved session.
+    // Never convert a rounded display string back to SI on a unit change.
+    for (const prop of ['value', 'valueAsNumber']) {
+      Object.defineProperty(field, prop, {
+        configurable: true,
+        get() { return metric[prop]; },
+        set(value) {
+          const previous = metric.valueAsNumber;
+          metric[prop] = value;
+          // The wall control echoes distance.toFixed(2) on blur and redraw.
+          const echo = metres && previous >= 0 && previous <= 30 &&
+            metric.value === previous.toFixed(2);
+          if (!echo && metric.valueAsNumber !== previous) typedUS = null;
+          paint();
+        }
+      });
+    }
+
+    // Capture before the simulator's oninput handlers, leaving the caret alone.
+    field.addEventListener('input', () => {
+      const raw = native.get.call(field);
+      typedUS = us && raw !== '' ? raw : null;
+      metric.value = typedUS === null ? raw : String(Number(raw) * scale);
+    }, true);
+
+    return useUS => {
+      if (us === useUS) return;
+      us = useUS;
+      for (const limit of ['min', 'max']) {
+        if (metric[limit] !== '') field[limit] = us ? String(Number(metric[limit]) / scale) : metric[limit];
+      }
+      // The original hundredth-of-a-metre step cannot represent arbitrary feet.
+      field.step = us ? 'any' : metric.step;
+      paint();
+    };
+  }
+
+  function sync() {
+    const us = Boolean(isUS());
+    for (const field of document.querySelectorAll(selector)) {
+      if (field.type !== 'number') continue;
+      if (!controls.has(field)) controls.set(field, bind(field));
+      controls.get(field)(us);
+    }
+  }
+  sync();
+  return sync;
+}
+
+
+  // Exact matches cover controls, descriptions and complete sentences. For
+  // generated lessons match the longest translated phrase around live values.
+  const han = /[\u3400-\u9fff]/;
+  Object.assign(lexicon,{'公里每小时':'km/h','公里':'km','千米':'km','厘米':'cm','毫米':'mm','米':'m'});
+  const byInitial = new Map();
+  for (const source of Object.keys(lexicon)) {
+    if (!han.test(source)) continue;
+    const list = byInitial.get(source[0]) || [];
+    list.push(source);
+    byInitial.set(source[0],list);
+  }
+  for (const entries of byInitial.values()) entries.sort((a,b)=>b.length-a.length);
+  function english(str) {
+    if (Object.hasOwn(lexicon, str)) return lexicon[str];
+    if (!han.test(str)) return str;
+    const input = str.replace(/第\s*(\d+)\s*批/g,'Group $1')
+      .replace(/第\s*(\d+)\s*步/g,'Step $1');
+    let out = '';
+    let boundary = false;
+    for (let i=0; i<input.length;) {
+      const match = byInitial.get(input[i])?.find(part=>input.startsWith(part,i));
+      const next = match ? lexicon[match] : input[i];
+      if ((match || boundary) && /[a-zA-Z0-9)]$/.test(out) && /^[a-zA-Z0-9]/.test(next)) out += ' ';
+      out += next;
+      i += match ? match.length : 1;
+      boundary = !!match;
+    }
+    return out.replace(/[，、]/g,', ').replace(/。/g,'. ').replace(/：/g,' · ')
+      .replace(/[「『“]/g,'“').replace(/[」』”]/g,'”').replace(/（/g,' (').replace(/）/g,')')
+      .replace(/\s+([,.;])/g,'$1').replace(/[ \t]+/g,' ').trim();
+  }
+  function text(input, preserveSI=false) {
+    if (typeof input !== 'string' || !input.trim()) return input;
+    const raw = input.trim();
+    const translated = language === 'en' ? english(raw) : raw;
+    const rendered = displayUnits(translated, !preserveSI && units === 'us');
+    if (rendered === raw) return input;
+    const prefix = input.length - input.trimStart().length;
+    return input.slice(0,prefix) + rendered + input.slice(prefix+raw.length);
+  }
+
+  // Remember each text node's actual source, never translate a displayed
+  // number twice. Inputs, simulation state, geometry and data-* keys stay SI.
+  const values = new WeakMap();
+  const attributes = ['title','aria-label','aria-description','aria-valuetext','placeholder','alt'];
+  const ignored = 'script,style,noscript,template,textarea,[data-pref-ui],[translate=no]';
+  function update(node, attr) {
+    const value = attr ? node.getAttribute(attr) : node.data;
+    if (value === null || !value.trim()) return;
+    const record = values.get(node) || Object.create(null);
+    const old = record[attr];
+    if (old && old.result === value && old.language === language && old.units === units) return;
+    const source = old && old.result === value ? old.source : value;
+    // Original engineering drawings and reference tables quote source
+    // units across several cells. Keep their legends and data together.
+    const owner = attr ? node : node.parentElement;
+    const rawTable = !!owner?.closest('#draft,#records,div#compare,#dimensionData,#refDims');
+    const result = text(source,rawTable);
+    record[attr] = {source,result,language,units};
+    values.set(node,record);
+    if (result === value) return;
+    if (attr) node.setAttribute(attr,result);
+    else {
+      const parent = node.parentElement;
+      if (parent?.tagName === 'OPTION' && !parent.hasAttribute('value')) parent.value = parent.textContent;
+      node.data = result;
+    }
+  }
+  function visit(node) {
+    if (node.nodeType === 3) {
+      if (node.parentElement && !node.parentElement.closest(ignored)) update(node,'');
+      return;
+    }
+    if (node.nodeType !== 1 || node.closest(ignored)) return;
+    for (const attr of attributes) if (node.hasAttribute(attr)) update(node,attr);
+    if (node.id === 'cityHUD') addSwitch(node.querySelector('#cityExit')?.parentElement);
+    for (const child of node.childNodes) visit(child);
+  }
+  const switches = new Set();
+  let panel, syncFields;
+  function addSwitch(container) {
+    if (!container || container.querySelector(':scope > .prefSwitch')) return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='prefSwitch';
+    button.dataset.prefUi='';
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls','foresterPrefs');
+    button.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span></span>';
+    button.onclick = () => panel.showModal();
+    switches.add(button);
+    refreshSwitch(button);
+    container.append(button);
+  }
+  function refreshSwitch(button) {
+    const en = language === 'en';
+    const hint = en ? 'Language & units' : '语言与单位';
+    button.title=hint;
+    button.setAttribute('aria-label',hint);
+    button.lastElementChild.textContent=(en?'EN':'中文')+' · '+(units==='us'?'US':'km');
+  }
+  function refresh() {
+    mark();
+    const en = language === 'en';
+    for (const button of switches) refreshSwitch(button);
+    for (const label of panel.querySelectorAll('[data-en]')) label.textContent=en?label.dataset.en:label.dataset.zh;
+    for (const option of panel.querySelectorAll('[data-pref]')) {
+      option.setAttribute('aria-pressed',String(option.value===(option.dataset.pref==='language'?language:units)));
+    }
+    panel.querySelector('button[value=close]').setAttribute('aria-label',en?'Close':'关闭');
+    visit(document.querySelector('title'));
+    visit(document.body);
+    syncFields();
+  }
+  function save() {
+    try { localStorage.setItem(key,JSON.stringify({language,units})); } catch {}
+  }
+  function choose(option) {
+    if (option.dataset.pref === 'language') language=option.value;
+    else units=option.value;
+    save();
+    if (url.searchParams.has('lang') || url.searchParams.has('units')) {
+      const current = new URL(location.href);
+      current.searchParams.delete('lang');
+      current.searchParams.delete('units');
+      history.replaceState(history.state,'',current);
+    }
+    refresh();
+    window.dispatchEvent(new Event('sk-preferences'));
+  }
+  function mount() {
+    panel=document.createElement('dialog');
+    panel.id='foresterPrefs';
+    panel.dataset.prefUi='';
+    panel.setAttribute('aria-labelledby','prefTitle');
+    panel.innerHTML=`
+      <form method="dialog">
+        <div class="prefTitle"><strong id="prefTitle" data-en="Language & units" data-zh="语言与单位"></strong><button value="close">×</button></div>
+        <fieldset><legend data-en="Language" data-zh="界面语言"></legend>
+          <div><button type="button" data-pref="language" value="en" lang="en">English</button>
+          <button type="button" data-pref="language" value="zh" lang="zh-CN">简体中文</button></div>
+        </fieldset>
+        <fieldset><legend data-en="Units" data-zh="显示单位"></legend>
+          <div><button type="button" data-pref="units" value="us"><b data-en="US" data-zh="美制"></b><small>mi · mph · ft · in</small></button>
+          <button type="button" data-pref="units" value="metric"><b data-en="Metric" data-zh="公制"></b><small>km · km/h · m · cm</small></button></div>
+        </fieldset>
+        <button class="prefDone" value="done" data-en="Done" data-zh="完成"></button>
+      </form>`;
+    document.body.append(panel);
+    panel.addEventListener('click', e=>{
+      const option=e.target.closest('[data-pref]');
+      if (option) choose(option);
+      else if(e.target===panel) panel.close();
+    });
+    for (const kind of ['keydown','keyup']) panel.addEventListener(kind,e=>e.stopPropagation());
+    if (scope === 'map') {
+      const title=document.querySelector('main h1');
+      const row=document.createElement('div');
+      row.className='mapHeading';
+      title.before(row);row.append(title);addSwitch(row);
+    } else if (scope==='main') {
+      addSwitch(document.querySelector('.headBtns'));
+      addSwitch(document.querySelector('#cabTop h1'));
+    } else addSwitch(document.querySelector(scope==='home'?'header nav':'.headerActions'));
+    syncFields=setupNumberFields(()=>units==='us');
+    if (url.searchParams.has('lang') || url.searchParams.has('units')) save();
+    refresh();
+    const observer = new MutationObserver(mutations=>{
+      let inputs=false;
+      for (const change of mutations) {
+        if (change.type==='childList') {
+          for (const node of change.addedNodes) {
+            if (!node.isConnected) continue;
+            visit(node);
+            if (node.nodeType===1 && (node.matches('input') || node.querySelector('input'))) inputs=true;
+          }
+        } else if (change.type==='characterData') {
+          if (change.target.isConnected) visit(change.target);
+        } else if (!change.target.closest(ignored)) update(change.target,change.attributeName);
+      }
+      if (inputs) syncFields();
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+    window.addEventListener('pageshow',e=>{
+      if (!e.persisted) return;
+      const previous=stored();
+      if (previous.language && previous.units) {
+        language=previous.language;units=previous.units;refresh();
+        window.dispatchEvent(new Event('sk-preferences'));
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded',mount,{once:true});
+  return {text,get us(){return units==='us';},get en(){return language==='en';}};
+})();
+</script>
 </head>
 <body>
 <header>
@@ -349,7 +862,7 @@ dialog .actions{margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
    </div>
    <div id="sightDirection" class="slSlider"></div>
    <div class="slGroup" id="sightHeights" role="group" aria-label="测点高度">
-    <button data-cm="0">墙脚</button><button data-cm="15">路缘 15</button><button data-cm="50">50 cm</button><button data-cm="70">标杆 70</button>
+    <button data-cm="0">墙脚</button><button data-cm="15">路缘 15 cm</button><button data-cm="50">50 cm</button><button data-cm="70">标杆 70 cm</button>
    </div>
    <div id="sightTarget" class="slSlider"></div>
    <div class="slDistance row"><label class="grow" for="sightD">前杠到墙</label><input id="sightD" type="number" min="0" max="30" step=".01" inputmode="decimal"> m</div>
@@ -1695,7 +2208,7 @@ function bindSightLab(page=null){
   for(const sync of controls)sync();
   limit=gapFor(height);
   if(document.activeElement!==input)input.value=distance.toFixed(2);
-  $('sightRange').value=distance;
+  $('sightRange').value=distance;$('sightRange').setAttribute('aria-valuetext',distance.toFixed(4)+' m');
   $('sightAt').disabled=limit<0||limit>30;
   const sign=distance-limit,critical=abs(sign)<1e-6;
   const low=max(0,eye-section.k*(eyeDist+distance));
@@ -1897,7 +2410,7 @@ function initSightPage(){
   for(const t of store.tests){
    const s=t.state,row=rows.insertRow(),current=sightTestGap(s,sightTestSection(s));
    const name=row.insertCell(),stamp=document.createElement('small');
-   name.textContent=t.name;stamp.textContent=new Date(t.time).toLocaleString('zh-CN',{hour12:false})+' · '+t.revision;
+   name.setAttribute('translate','no');name.textContent=t.name;stamp.textContent=new Date(t.time).toLocaleString('zh-CN',{hour12:false})+' · '+t.revision;
    name.append(stamp);
    row.insertCell().textContent=s.seat[0]+' / '+s.height+' cm · '+sightPaths[s.path];
    row.insertCell().textContent=textGap(t.limit);
@@ -1977,7 +2490,7 @@ function initSightPage(){
   for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=()=>b.closest('dialog').close();
   $('saveTest').onclick=()=>{
    const s=snapshot();
-   $('testName').value=sightPaths[s.path]+' · '+(s.height?s.height+' cm':'墙脚')+' · '+s.distance.toFixed(2)+' m';
+   $('testName').value=skLocale.text(sightPaths[s.path]+' · '+(s.height?s.height+' cm':'墙脚')+' · '+s.distance.toFixed(4)+' m');
    $('recordSummary').textContent='眼高 '+s.seat[0]+' cm，临界距离 '+textGap(sightTestGap(s,sightTestSection(s)))+'。';
    $('savePanel').showModal();$('testName').select()
   };

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mission Hill · HMS 停车地图</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2238%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%2211%22%20fill%3D%22%23091f2f%22%2F%3E%3Cpath%20d%3D%22M12.6%2029V10.7H22a6.3%206.3%200%201%201%200%2012.6h-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19%2029h9%22%20fill%3D%22none%22%20stroke%3D%22%23fb4d42%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -81,6 +81,519 @@ a{color:var(--ui-primary)}footer{font-size:var(--ui-font-caption)}
 #bostonMap .bmResults{flex:1 1 80px}
 @media(max-width:700px){#bostonMap .bmInfo{max-height:none}#bostonMap .bmResults{flex-basis:auto}}
 </style>
+<style>/* One language and units picker across all entry points. */
+button.prefSwitch,#cityHUD button.prefSwitch,#cabTop button.prefSwitch{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ flex:none;font:600 12px/1.25 system-ui;letter-spacing:0;white-space:nowrap;
+ padding:8px 10px;background:transparent;color:var(--ui-selected-ink);
+ border:1px solid var(--ui-selected-border);border-radius:9px;cursor:pointer
+}
+button.prefSwitch:hover{background:var(--ui-selected)}
+.prefSwitch svg{flex:none}
+.headBtns .prefSwitch,#cityHUD button.prefSwitch,#cabTop button.prefSwitch{color:#e4eff7;border-color:#45637b}
+#cabTop button.prefSwitch,#cityHUD button.prefSwitch{padding:6px}
+#cityHUD .prefSwitch span,#cabTop .prefSwitch span{display:none}
+.mapHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 8px}
+#foresterPrefs{
+ width:min(370px,calc(100vw - 28px));margin:auto;padding:20px;box-sizing:border-box;
+ background:white;color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:18px;
+ font:14px/1.4 system-ui;box-shadow:0 12px 64px #091f2f45
+}
+#foresterPrefs::backdrop{background:#091f2f80}
+#foresterPrefs form{display:block;margin:0}
+#foresterPrefs .prefTitle{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+#foresterPrefs fieldset{border:none;margin:14px 0 0;padding:0;min-width:0}
+#foresterPrefs legend{font-size:13px;font-weight:600;color:var(--ui-muted);padding:0;margin-bottom:6px}
+#foresterPrefs fieldset>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#foresterPrefs button{display:block;padding:11px 4px;background:#f4f6f8;color:var(--ui-ink);font:600 14px/1.4 system-ui;cursor:pointer;border:1px solid var(--ui-line);border-radius:10px;white-space:normal}
+#foresterPrefs button[value=close]{font-size:20px;line-height:30px;padding:0;width:32px;border:none}
+#foresterPrefs button small{display:block;margin-top:3px;font:500 11px/1.35 system-ui;color:inherit}
+#foresterPrefs button[aria-pressed=true]{background:var(--ui-selected);color:var(--ui-selected-ink);border-color:var(--ui-primary);box-shadow:inset 0 0 0 1px var(--ui-primary)}
+#foresterPrefs button:hover{border-color:var(--ui-primary)}
+#foresterPrefs button.prefDone{width:100%;margin-top:20px;background:var(--ui-primary);color:#fff;border-color:transparent}
+#foresterPrefs button:focus-visible{outline:3px solid var(--ui-sky);outline-offset:2px}
+:lang(en) .copy h1{letter-spacing:-.035em}
+:lang(en) .copy p{font-size:clamp(14px,1.25vw,17px);line-height:1.6}
+:lang(en) .copy .action{white-space:nowrap}
+:lang(en) #hint.crossing:after{content:"Over the centerline · Check oncoming traffic"}
+:lang(en) #practiceTabs select{max-width:120px}
+:lang(en) #sceneSummary{font-size:12px}
+:lang(en) #sceneToggle{gap:5px}
+:lang(en) .controls.card{min-width:0}
+:lang(en) .controls .readout,:lang(en) .controls small{font-size:12px}
+:lang(en) #bars>div{min-width:0;overflow-wrap:anywhere}
+:lang(en) #stats>div{min-width:0;overflow-wrap:anywhere}
+:lang(en) #inch{gap:4px}
+:lang(en) #inch>*{min-width:0;padding-inline:5px;font-size:12px}
+:lang(en) #manualHead{font-size:15px}
+:lang(en) #legend{flex-wrap:wrap}
+:lang(en) #status{font-size:12px}
+:lang(en) #sim:not(.large) #views button{padding-inline:8px}
+:lang(en) #bostonOpen{font-size:11px}
+:lang(en) #slotLengths button{font-size:11px}
+:lang(en) #modes button{font-size:13px;padding-inline:8px}
+:lang(en) #cabTop h1{gap:9px}
+:lang(en) #hint{max-width:75%;white-space:normal}
+:lang(en) .headerActions{gap:10px}
+:lang(en) #sightLab button{white-space:normal}
+:lang(en) #contactBtn{white-space:normal}
+@media(max-width:1550px){
+ html:lang(en) .headBtns button:not(.prefSwitch){width:36px;height:35px;padding:0;border:1px solid #40617c}
+ html:lang(en) .headBtns button:not(.prefSwitch) span{display:none}
+}
+@media(max-width:1359px){
+ .headBtns button.prefSwitch{padding:0}
+}
+@media (min-width:791px) and (max-width:1210px){
+ html:lang(en) body>header{flex-wrap:wrap;padding-block:8px;gap:7px}
+ html:lang(en) #modes{order:4;flex-basis:100%;justify-content:space-between}
+ html:lang(en) .headBtns{margin-left:auto}
+ html:lang(en) #modes button{flex:1;padding:6px 4px}
+ html:lang(en) #sim:not(.large) .practiceBar{padding-block:6px;gap:4px}
+ html:lang(en) #practiceTabs{flex:1 0 100%;justify-content:center}
+ html:lang(en) #manualHead{font-size:13px}
+ html:lang(en) #guided,html:lang(en) #undo{font-size:11px;padding-inline:4px}
+ html:lang(en) .drives button,html:lang(en) .turns button{padding-inline:3px;font-size:12px}
+ html:lang(en) #inch>*{font-size:11px;padding-inline:3px}
+}
+@media(max-width:950px){
+ html[data-page=home] nav{gap:14px}
+ html[data-page=sight] header .wrapPage{flex-wrap:wrap}
+ html[data-page=sight] nav{order:3;flex-basis:100%;justify-content:space-between}
+ .headerActions .prefSwitch span{display:none}
+ .headerActions .prefSwitch{padding:7px}
+}
+@media(max-width:790px){
+ html:lang(en) #sim:not(.large) #views button{padding-inline:5px}
+ html:lang(en) #modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ html:lang(en) #modes button{font-size:12px;padding:6px 1px;white-space:normal;line-height:1.25}
+ html:lang(en) #modes button:last-child{grid-column:auto}
+ html:lang(en) #modes button:last-child:nth-child(7){grid-column:span 2}
+ html:lang(en) #practiceTabs button,html:lang(en) #practiceTabs select{font-size:12px;padding-inline:4px}
+ html:lang(en) #sim .sceneBar #legend{font-size:11px;flex-wrap:wrap;gap:4px 9px}
+ html:lang(en) #look{max-width:85%;flex-wrap:wrap;justify-content:center}
+ html:lang(en) #look button{font-size:11px;padding:5px 4px}
+ html:lang(en) #touchRow button{font-size:12px;padding-inline:2px}
+ html:lang(en) #cabTop h1>span{display:none}
+}
+@media(max-width:610px){
+ html[data-page=home] nav{gap:10px;font-size:13px}
+ html[data-page=home] nav .icon{display:none}
+ html[data-page=home] .prefSwitch{padding:7px}
+ html[data-page=home] .prefSwitch span{display:none}
+ html:lang(en) .brandbox .brand{font-size:13px}
+ html:lang(en) #bostonOpen{font-size:10px;max-width:130px}
+ html:lang(en) #cityQuick{font-size:11px;padding-inline:5px}
+ html:lang(en) #cityQuick:before{display:none}
+ html:lang(en) #sim:not(.large) #views button{font-size:12px;padding-inline:3px}
+ html:lang(en) #sim #sceneToggle{font-size:12px;padding:6px}
+ html:lang(en) #garageWall{font-size:11px;padding-inline:4px}
+ html:lang(en) #sceneSummary{font-size:11px}
+ html:lang(en) .headerActions{gap:6px}
+ html:lang(en) #sightLab button{line-height:1.25}
+ html:lang(en) .headerActions a,html:lang(en) #backupOpen{font-size:11px}
+ html:lang(en) .headerActions .prefSwitch{padding:5px}
+ html:lang(en) #sightLab #sightSteps{flex-wrap:wrap}
+ html:lang(en) #sightLab .slSlider label{white-space:normal}
+ html:lang(en) .cityTop .cityBar button{font-size:11px;padding-inline:4px}
+ html:lang(en) .cityTop .cityBar button kbd{display:none}
+ html:lang(en) .cityActions button{white-space:normal}
+}
+@media(max-width:430px){
+ html[data-page=home] nav{font-size:12px;gap:7px}
+ html[data-page=home] .brand{font-size:15px;gap:6px}
+ html:lang(en) .copy h1{font-size:clamp(25px,7.7vw,31px)}
+ html:lang(en) .copy .action{font-size:12px;gap:5px;padding-inline:7px}
+ html:lang(en) #garageWall:not([hidden])+#sceneSummary{display:none}
+ html:lang(en) #modes button{font-size:11px}
+ html:lang(en) #sceneToggle .uiGlyph{display:none}
+ html[data-page=sight] .brand svg{display:none}
+ html[data-page=sight] .brand h1{font-size:13px}
+ html[data-page=sight] nav{gap:3px}
+ html[data-page=sight] nav a{font-size:11px;white-space:normal;text-align:center}
+}
+@media(max-width:375px){
+ html[data-page=home] .brand svg{width:24px}
+ html[data-page=home] .brand{font-size:13px}
+ html[data-page=home] nav{font-size:11px;gap:6px}
+ html[data-page=home] .prefSwitch{padding:4px}
+ .headBtns button.prefSwitch{width:28px}
+ html:lang(en) .brandbox .brand{font-size:12px}
+ html:lang(en) #bostonOpen{max-width:108px}
+ html:lang(en) #cityQuick{font-size:10px;padding-inline:3px}
+ html:lang(en) #sim:not(.large) #views button{font-size:11px}
+ html:lang(en) #practiceTabs button,html:lang(en) #practiceTabs select{font-size:11px}
+ html:lang(en) .cityTop .cityBar button{font-size:10px;padding-inline:3px}
+}
+html:lang(en) #bars>div b{display:block;white-space:nowrap}
+html:lang(en) #slotLengths button{overflow-wrap:anywhere}
+html:lang(en) #sightLab #checkRows button{min-width:0;padding-inline:3px}
+html:lang(en) #sightLab .tableScroll{max-width:100%;overflow:auto}
+@media(max-width:720px){
+ html #cityHUD .cityBottom{max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html #cityHUD .cityPedals{max-width:100%;box-sizing:border-box}
+ html #cityHUD .cityFeet{gap:3px}
+ html #cityHUD .cityFeet button[data-key]{padding:10px clamp(3px,1.6vw,10px);font-size:12px;min-width:0}
+ html #cityHUD .cityFeet #cityShift{min-width:0}
+ html #cityHUD #cityShift b{font-size:11px;padding-inline:3px}
+ html #cityHUD #cityShift small{font-size:9px}
+ html:lang(en) #cityHUD.inCabin .cityActions{max-width:60vw;min-width:0}
+ html:lang(en) #cityHUD.inCabin .cityActions button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ html:lang(en) #cityHUD .cityTop .cityBar button{font-size:11px;padding-inline:4px}
+}
+@media(max-width:370px){
+ html #cityHUD .cityFeet button[data-key]{font-size:11px;padding-inline:4px}
+ html #cityHUD .cityStreet{padding-inline:5px}
+ html #cityHUD .cityTop .cityBar button{padding-inline:3px;font-size:10px}
+ html #cityHUD .cityTop #citySound,html #cityHUD .cityTop .prefSwitch{padding:5px 3px}
+ html:lang(en) #sim:not(.large) #touchRow button{font-size:11px}
+ html:lang(en) #sightLab #checkRows button{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+}
+html #cityHUD .cityBottom .cityActions button#cityNearby{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+html[data-page=sight] #sightLab #checkRows button{padding:5px 3px}
+html[data-page=sight] #sightLab #verify .tableScroll{max-width:100%;overflow-x:auto}
+@media(max-width:380px){
+ html:lang(en) .brandbox .brand{font-size:11px}
+ html:lang(en) body>header{column-gap:3px;padding-inline:6px}
+ html:lang(en) .headBtns{gap:3px}
+ html:lang(en) #cityQuick{font-size:10px;padding:7px 3px}
+ html:lang(en) #modes button{font-size:10px}
+}
+
+@media(max-width:390px){
+ html[data-page=sight] #sightLab #verify table{table-layout:fixed;white-space:normal}
+ html[data-page=sight] #sightLab #verify :is(th,td){text-align:center;white-space:normal;padding:6px 1px;line-height:1.25}
+ html[data-page=sight] #sightLab #verify th:first-child{width:22%}
+ html[data-page=sight] #sightLab #checkRows button{padding:3px 0;max-width:100%;white-space:normal;font-size:10.5px;line-height:1.25}
+}
+</style>
+<script>// Presentation-only adapter for the shared offline simulator and the Pages UI.
+window.skLocale = (() => {
+  'use strict';
+  const lexicon = {"Forester SK · 三维停车练习场":"Forester SK · Parking Simulator","Forester 三维停车练习场 · 邻车占位与三视图":"Forester 3D Parking Simulator · Parking Layouts and Vehicle Views","驾驶座视线测试 · Forester SK":"Driver’s sight lines · Forester SK","Mission Hill · HMS 停车地图":"Mission Hill · HMS Parking Map","返回练习首页":"Back to home","‹ 三维停车练习场":"‹ Parking Simulator","‹ 练习首页":"‹ Home","练习首页":"Home","辅助工具":"Tools","停车地图":"Parking map","操作指南":"Guide","三维停车练习场":"Parking Simulator","切换驾驶座、俯视和倒车影像，":"Compare driver, overhead and rear camera views.","练习判断车距，找到合适的转向时机。":"Learn to judge gaps and time your turns.","开始停车练习":"Start parking","地图驾驶":"City drive","专项练习":"More exercises","地库入库":"Garage parking","观察倒车影像，判断车尾与墙的距离。":"Use the rear camera to judge the gap between the bumper and the wall.","直角转弯":"90° turn","沿墙慢速右转，观察内侧后轮的轨迹。":"Turn right slowly and watch how close the inside rear wheel gets to the wall.","眼点测距":"Sight lines","调整驾驶坐姿，测量车头遮挡的范围。":"Adjust your seat to see how much of the road the hood hides.","内饰环视":"Cabin","从驾驶座转头查看后视镜、立柱和仪表。":"Check the mirrors, pillars and gauges from the driver’s seat.","仅供模拟练习，车距和视线数据未经实车标定。":"For practice only. Clearances and sight lines have not been verified on a real vehicle.","模型来源与说明":"Credits and notes","关闭":"Close","停车练习":"Parking practice","按住":"Hold","前进、":"to drive forward or ","倒车，松开就停。用":"to reverse. Release to stop. Use","转向，按":"to steer and press","空格":"Space","回正。也可以使用屏幕上的方向盘和行驶按钮。":"to center the wheel. You can also use the on-screen steering and driving controls.","切换视角":"Switch views","用":"Press","看车外，":"for an outside view, ","回到驾驶座，":"for the driver’s seat, ","切到俯视，":"for an overhead view and ","看倒车影像。":"for the rear camera.","从波士顿 Francis St 出发。用方向键驾驶，按":"Start on Francis St in Boston. Use the arrow keys to drive and press","换挡。地图驾驶时":"to shift gears. In city driving, press","用于刹车。按":"to brake. Press","选目的地，按":"to choose a destination and","返回练习场。":"to return to parking practice.","首次打开":"Getting started","请使用支持 WebGL 和 gzip 解压的新版浏览器。进入三维场景后会按需下载模型。视线测试记录保存在当前浏览器，可在眼点测距页备份。":"Use a recent browser with WebGL and gzip support. The simulator downloads 3D models as needed. Your sight line tests stay in this browser. You can back them up on the Sight lines page.","练习以美版 2021 Forester Premium 为参考。首页车辆图基于":"The simulator uses the US-market 2021 Forester Premium as its reference. The cover image is based on a model by","的":"of the","，调整比例、配色、材质和灯光后用 Blender 渲染。作者标注":". We adjusted the scale, colors, materials and lighting, then rendered the image in Blender. The creator lists the license as","。":".","车模与街道":"Vehicles and streets","在练习场选择「车模与配色」，展开「全部车模与作者」可查看资料。波士顿地图使用公开街道及停车标志数据，车位和道路按练习需要近似重建。":"In parking practice, open Car & paint and expand the list of models and creators for details. The Boston map uses public street and parking sign data. Roads and parking spaces are approximate. ","查看停车地图和来源":"View the parking map and sources","使用范围":"Limitations","本站为独立练习项目，未获车厂或地图所示机构背书。模型的上游权利未经独立核实。请勿以模拟距离判断实车停车安全或停车许可。":"This independent project has no endorsement from automakers or institutions shown on the map. Rights to the original models have not been independently verified. Do not use simulated distances to decide whether real-world parking is safe or permitted.","正在载入驾驶舱…":"Loading cabin…","请使用支持 gzip 解压的新版浏览器。":"Use a recent browser that supports gzip decompression.","驾驶舱资源请求失败 (HTTP":"Cabin download failed (HTTP",")。":").","驾驶舱数据不完整。":"The cabin data is incomplete.","重新加载":"Reload","驾驶舱未能加载。":"Couldn’t load the cabin. ","查询依据":"Sources","停车标志代码":"Parking sign codes","HMS 车库":"HMS garages","地图 · Mission Hill / HMS ▾":"Boston map ▾","地图 ·":"Map ·","（模拟）":" (simulated)","点击切换地点":"Click to change locations.","选择街道或车库":"Choose a street or garage","返回默认练习场":"Back to the default practice area","完成":"Done","路边白格":"Marked curb spaces","露天车场":"Surface lots","车库":"Garages","多车位收费机":"Pay stations","限时 · 居民豁免":"Time limits · residents exempt","普通限时牌":"Time limits","居民许可":"Resident permits","已拆表":"Removed meters","全天居民许可停车":"Resident permit required at all times.","18:00–次日 08:00 居民许可停车":"Resident permit required from 6 PM to 8 AM the next day.","周一至周五 08:00–18:00 限 2 小时，持本区居民证豁免":"Mon–Fri, 8 AM–6 PM · 2-hour limit. Local resident permit holders are exempt.","周一至周五 08:00–18:00 居民许可停车":"Mon–Fri, 8 AM–6 PM · Resident permit required.","周一至周五 08:00–20:00 居民许可停车":"Mon–Fri, 8 AM–8 PM · Resident permit required.","周一至周五 18:00–次日 10:00 居民许可停车":"Mon–Fri, 6 PM to 10 AM the next day · Resident permit required.","周日至周五 18:00–次日 10:00 限 2 小时，持本区居民证豁免":"Sun–Fri, 6 PM to 10 AM the next day · 2-hour limit. Local resident permit holders are exempt.","周一至周五 10:00–14:00 限 2 小时，持本区居民证豁免":"Mon–Fri, 10 AM–2 PM · 2-hour limit. Local resident permit holders are exempt.","周一至周五 10:00–18:00 居民许可停车":"Mon–Fri, 10 AM–6 PM · Resident permit required.","周一至周五 10:00–18:00 限 2 小时，持本区居民证豁免":"Mon–Fri, 10 AM–6 PM · 2-hour limit. Local resident permit holders are exempt.","周一至周五 08:00–18:00 限 2 小时":"Mon–Fri, 8 AM–6 PM · 2-hour limit.","限 15 分钟":"15-minute limit.","特殊限时牌，具体条件待现场核对":"Special time limit. Check the posted sign for details.","牙医学院与 Warren Alpert 楼之间下坡，装卸区前右转。访客需预约日证。":"Go downhill between the dental school and the Warren Alpert Building. Turn right before the loading area. Visitors must reserve a day pass.","VSC 楼远端坡道入口。访客需预约日证。":"Use the ramp at the far end of the VSC building. Visitors must reserve a day pass.","儿童医院患者家庭车库，入口在 Blackfan St。":"Garage for patients and families at Boston Children’s Hospital. Enter on Blackfan St.","Brookline Ave 路口，供医院患者和访客使用。":"At the intersection with Brookline Ave. For hospital patients and visitors.","黄线垂直位":"Yellow perpendicular spaces","医院侧白格":"White spaces by the hospital","北侧停车场":"North lot","东排黄线 · 宽约 2.3 m，深约 4.8 m。三格合计约 7 m，通道用练习值。":"East row, yellow lines · About 2.3 m wide and 4.8 m deep. Three spaces span about 7 m. The aisle uses the default practice width.","医院侧末格 · 白线约 5.9 × 2.2 m。相邻斜纹带不计入车位。":"Last space on the hospital side · White lines mark a space about 5.9 m long and 2.2 m wide. The striped area is outside the space.","场内垂直白线 · 宽约 2.7 m，深约 5.5 m。通道用练习值。":"Perpendicular spaces with white lines · About 2.7 m wide and 5.5 m deep. The aisle uses the default practice width.","31 号附近 · 路宽约 8.1 m，未见中心线或分格。街景为 2022 年。":"Near No. 31 · Road about 8.1 m wide. No centerline or marked spaces visible in 2022 Street View imagery.","Hillside St · 路宽约 8.1 m，未见中心线或分格。街景为 2022 年。":"Hillside St · Road about 8.1 m wide. No centerline or marked spaces visible in 2022 Street View imagery.","Oswald St 附近 · 路宽约 8 m，未见中心线或分格。":"Near Oswald St · Road about 8 m wide. No centerline or marked spaces visible.","标志坐标临 St Alphonsus St。取路口北侧约 9.7 m 宽的直段，无分格，避开导流区。":"The sign is near St Alphonsus St. Practice uses the straight stretch north of the intersection, about 9.7 m wide, away from the painted traffic island. Spaces are unmarked.","Pequot St 街角未见分格。路口扩宽，直段宽度未定。":"No marked spaces visible at the corner of Pequot St. The road widens at the intersection. The width of the straight stretch is unknown.","796 号附近未见分格和中心线，树影遮住路缘，路宽未定。":"No marked spaces or centerline visible near No. 796. Tree shadows obscure the curb, so the road width is unknown.","Palace Rd 收费路段 · 街景显示 85 号附近，未见中心线或分格。":"Metered section of Palace Rd · Street View shows no centerline or marked spaces near No. 85.","1578 号附近 · 双黄线，路宽约 11.3 m，两侧未见逐格白线。":"Near No. 1578 · Double yellow centerline. Road about 11.3 m wide. No white lines marking individual spaces visible on either side.","住宅侧未见分格，双黄线。对面白格请选「46 Francis St」。":"Double yellow centerline. No marked spaces visible on the residential side. Select 46 Francis St for the marked spaces across the street.","单向路幅 · 红色公交道旁有连续白线，未见逐格横线。停车带约 2.1 m，参考 698 号断面。":"One-way roadway · A solid white line borders the red bus lane. No lines dividing individual spaces are visible. The parking lane is about 2.1 m wide near No. 698.","路中电车轨道和车道虚线。车辆遮住部分路缘，分格未确认。":"Trolley tracks run down the middle of the road, with dashed lane lines. Vehicles obscure part of the curb, so space markings are unconfirmed.","街名未录入 · #":"Street unknown · #","设备已拆除，仅供对照历史分布。":"This meter was removed. Its location is shown for historical reference.","一台设备服务多个车位。台账费率 $":"This pay station serves multiple spaces. Listed rate $","，时段和限时请看现场。":". Check posted hours and time limits.","具体条件待核对":"Parking restrictions are unverified.","仅作几何练习，未核实停车权限。":"For maneuvering practice only. Permission to park here has not been verified.","只看已核图点位":"Show only locations checked against imagery","✓ 已核图 · 显示全部":"✓ Imagery checked · Show all","Mission Hill 与 Longwood 街道图，点击点位或用列表选取":"Street map of Mission Hill and Longwood. Select a point on the map or choose a location from the list.","放大地图":"Zoom in","缩小地图":"Zoom out","全图":"Fit map","搜索街道、门牌或代码":"Search by street, address number, or code","搜索街名、门牌、HMS 或代码":"Street, number, HMS, or code","波士顿交通局 · 2026-12-17　含设备、标志和影像样点。车库位置约示。实际停车请核对现场标牌、清扫和临时禁停。三维场景为模拟，标注「约」的尺寸由 Google Maps 影像估算，未实测。":"Boston Transportation Department · Dec 17, 2026. The map shows meters, signs, and sample locations from imagery. Garage locations are approximate. Before parking, check posted signs, street cleaning schedules, and temporary restrictions. The 3D scenes are simulations. Approximate dimensions come from Google Maps imagery and have not been measured on site.","波士顿交通局 ·":"Boston Transportation Department ·","含设备、标志和影像样点。车库位置约示。实际停车请核对现场标牌、清扫和临时禁停。三维场景为模拟，标注「约」的尺寸由 Google Maps 影像估算，未实测。":"The map shows meters, signs, and sample locations from imagery. Garage locations are approximate. Before parking, check posted signs, street cleaning schedules, and temporary restrictions. The 3D scenes are simulations. Approximate dimensions come from Google Maps imagery and have not been measured on site.","大致位置":"Approximate location","影像核对 ·":"Imagery check ·","此点标线待核，默认以无格路缘练习。":"Markings here are unverified. Practice uses an unmarked curb by default.","街景 ↗":"Street View ↗","开车去这里 →":"Drive here →","从这里重新出发":"Restart here","从这里开车 →":"Drive from here →","练习倒车入库 →":"Practice backing in →","练习侧方停车 →":"Practice parallel parking →","没有匹配点位，请更换图层或关键词。":"No matching locations. Try another layer or search term.","条记录 · 不代表车位数或实时空位":"on the map · Space counts and live availability are unknown.","继续驾驶":"Resume driving","慢挡":"Low","快挡":"High","未命名道路":"Unnamed road","按 2 或点中控屏返回驾驶座":"Press 2 or tap the display to return to the driver’s view.","点中控屏或按 5 放大导航":"Tap the display or press 5 to enlarge the map.","前进时使用":"Forward gear is set to","入库练习":"Back in","侧方练习":"Parallel park","W 慢行 · 按 Shift 换快挡 · 按 5 放大中控屏":"W to creep forward · Shift for high gear · 5 to enlarge the display","已回到上次驾驶的位置":"Resumed where you left off.","目的地 ·":"Destination ·","已停在路缘前 · 反向驶离或按 R 重置":"Stopped at the curb. Move in the opposite direction or press R to reset.","已停在邻车前 · 反向驶离或按 R 重置":"Stopped short of another car. Move in the opposite direction or press R to reset.","已停在":"Stopped · ","前 · 反向驶离或按 R 重置":" ahead. Move in the opposite direction or press R to reset.","已停妥 ·":"Parked ·","当前前进挡为 L 慢挡，点击或按 Shift 换挡":"Forward gear is L (low). Click or press Shift to change gears.","当前前进挡为 D 快挡，点击或按 Shift 换挡":"Forward gear is D (high). Click or press Shift to change gears.","当前前进挡为":"Forward gear is","，点击或按 Shift 换挡":". Click or press Shift to change gears.","模拟车场":"Simulated lot","目标附近 · 垂直位":"Nearby · Perpendicular space","目标附近 · 路边位":"Nearby · Curb space","目标附近 ·":"Nearby ·","垂直位":"Perpendicular space","路边位":"Curb space","沿模拟路网约":"Simulated route · about","直线约":"Direct distance · about","改停附近 ·":"Park nearby ·","把最近的停车点设为目标":"Set the nearest parking location as your destination","隐藏提示":"Hide hints","显示提示":"Show hints","1 跟车":"1 Chase","2 驾驶座":"2 Driver","3 俯视":"3 Top","4 倒车":"4 Rear","5 中控":"5 Dash","返回这次出发的位置 (R)":"Return to the start of this drive (R)","重置":"Reset","地图 M":"Map M","退出地图驾驶 (Esc)":"Exit city drive (Esc)","退出":"Exit","打开全图，选择出发地或目的地":"Open the map to choose a starting point or destination","打开全图 ↗":"Full map ↗","模拟路线":"Simulated route","切换快挡":"Toggle high gear","L 慢":"L Low","D 快":"D High","Shift 换挡":"Shift to switch","向左转":"Steer left","向右转":"Steer right","倒车":"Reverse","刹车":"Brake","前进":"Drive","方向键 / WASD 驾驶　空格刹车　Shift 换挡":"Arrows / WASD to drive · Space to brake · Shift to change gears","方向键 / WASD 驾驶":"Arrows / WASD to drive","空格刹车":"Space to brake","切换至此点的精细停车练习":"Open detailed parking practice at this location","路缘":"Curb","邻车":"Nearby car","未找到安全的出发位置 ·":"No safe starting position found ·","街边车辆使用简化模型":"Using simplified curbside vehicles","引擎声不可用":"Engine sound unavailable","引擎声已开，点击静音":"Engine sound is on. Click to mute.","引擎声已关，点击开启":"Engine sound is off. Click to unmute.","路缘 15 cm":"Curb 15 cm","标杆 70 cm":"Post 70 cm","微调 10 cm":"10 cm","微调 5 cm":"5 cm","微调 2 cm":"2 cm","左车压线":"Left over","右车压线":"Right over","低速几何模拟 · 牌高与遮挡距离未经实车验证，不能据此判断停车安全。行人和车流按预设路线移动，未模拟实际制动或感应器。请勿在驾驶时操作。":"For practice only. Plate heights and visibility estimates are unverified. Traffic and pedestrians follow preset paths. Brakes and sensors are simplified. Do not use while driving."};
+  const scope = 'map';
+  const key = 'forester.preferences.v1';
+  const url = new URL(location.href);
+  const stored = () => {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+  };
+  const prefs = stored();
+  let language = (url.searchParams.get('lang') || prefs.language) === 'zh' ? 'zh' : 'en';
+  let units = (url.searchParams.get('units') || prefs.units) === 'metric' ? 'metric' : 'us';
+  const root = document.documentElement;
+  function mark() {
+    root.lang = language === 'en' ? 'en' : 'zh-CN';
+    root.dataset.units = units;
+    root.dataset.page = scope;
+  }
+  mark();
+  // The simulation, route keys, saved measurements and exported data stay in SI.
+// Apply US customary units only when rendering a value for the driver.
+function displayUnits(text, us) {
+  if (!us) return text;
+  const short = (n, digits) => String(Number(n.toFixed(digits)));
+  const measurement = /([−+-]?\d+(?:\.\d+)?(?:\s*(?:×|–|~|至|\/|、|,\s+)\s*[−+-]?\d+(?:\.\d+)?)*)[ \u00a0]*(km\/h|m\/s|km|mm|cm|m|公里每小时|公里|千米|毫米|厘米|米)(?![A-Za-z/])/g;
+  const result = text.replace(measurement, (_, sequence, unit) => {
+    const isSpeed = unit === 'km/h' || unit === '公里每小时' || unit === 'm/s';
+    const maxValue = Math.max(...sequence.match(/\d+(?:\.\d+)?/g).map(Number));
+    let scale, label, digits = 2;
+    if (isSpeed) {
+      scale = (unit === 'm/s' ? 3.6 : 1) / 1.609344;
+      label = 'mph';
+      digits = 1;
+    } else if (unit === 'km' || unit === '公里' || unit === '千米') {
+      scale = 1 / 1.609344;
+      label = 'mi';
+    } else if (unit === 'cm' || unit === '厘米' || unit === 'mm' || unit === '毫米') {
+      scale = 1 / (unit === 'cm' || unit === '厘米' ? 2.54 : 25.4);
+      label = 'in';
+    } else if (maxValue >= 160.9344) {
+      scale = 1 / 1609.344;
+      label = 'mi';
+    } else if (maxValue > 0 && maxValue < 0.3048) {
+      scale = 1 / 0.0254;
+      label = 'in';
+    } else {
+      scale = 1 / 0.3048;
+      label = 'ft';
+    }
+    return sequence.replace(/\d+(?:\.\d+)?/g, part => short(Number(part) * scale, digits)) + ' ' + label;
+  });
+  // Units on their own occur next to inputs and in table headers.
+  return result.replace(/\bin (?:cm|mm)\b/g,'in inches').replace(/\bkm\/h\b/g,'mph').replace(/\bkm\b/g,'mi')
+    .replace(/\b(?:cm|mm)\b|厘米|毫米/g,'in').replace(/(^|[ (（,，])m(?=$|[)）.,，。])/g,'$1ft')
+    .replace(/([（，])米(?=[）]|$)/g,'$1ft');
+}
+
+  function setupNumberFields(isUS) {
+  const selector = '#sightD, #fitGap, #checkH, #checkD, #sightWidth, #sightOffset, #sightRows input[type="number"]';
+  const controls = new WeakMap();
+  const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+
+  function bind(field) {
+    const metres = field.id === 'sightD';
+    const scale = metres ? 0.3048 : 2.54;
+    // Keep the original value, constraints and number-input validation offscreen.
+    // Only this field's native editor shows the selected display unit.
+    const metric = field.cloneNode(false);
+    metric.value = field.value;
+    let us = false;
+    let typedUS = null;
+
+    function paint() {
+      let value = metric.value;
+      if (us && value !== '') {
+        value = typedUS ?? String(Number((metric.valueAsNumber / scale).toFixed(3)));
+      }
+      if (native.get.call(field) !== value) native.set.call(field, value);
+    }
+
+    // The simulator reads/writes SI, including when restoring a saved session.
+    // Never convert a rounded display string back to SI on a unit change.
+    for (const prop of ['value', 'valueAsNumber']) {
+      Object.defineProperty(field, prop, {
+        configurable: true,
+        get() { return metric[prop]; },
+        set(value) {
+          const previous = metric.valueAsNumber;
+          metric[prop] = value;
+          // The wall control echoes distance.toFixed(2) on blur and redraw.
+          const echo = metres && previous >= 0 && previous <= 30 &&
+            metric.value === previous.toFixed(2);
+          if (!echo && metric.valueAsNumber !== previous) typedUS = null;
+          paint();
+        }
+      });
+    }
+
+    // Capture before the simulator's oninput handlers, leaving the caret alone.
+    field.addEventListener('input', () => {
+      const raw = native.get.call(field);
+      typedUS = us && raw !== '' ? raw : null;
+      metric.value = typedUS === null ? raw : String(Number(raw) * scale);
+    }, true);
+
+    return useUS => {
+      if (us === useUS) return;
+      us = useUS;
+      for (const limit of ['min', 'max']) {
+        if (metric[limit] !== '') field[limit] = us ? String(Number(metric[limit]) / scale) : metric[limit];
+      }
+      // The original hundredth-of-a-metre step cannot represent arbitrary feet.
+      field.step = us ? 'any' : metric.step;
+      paint();
+    };
+  }
+
+  function sync() {
+    const us = Boolean(isUS());
+    for (const field of document.querySelectorAll(selector)) {
+      if (field.type !== 'number') continue;
+      if (!controls.has(field)) controls.set(field, bind(field));
+      controls.get(field)(us);
+    }
+  }
+  sync();
+  return sync;
+}
+
+
+  // Exact matches cover controls, descriptions and complete sentences. For
+  // generated lessons match the longest translated phrase around live values.
+  const han = /[\u3400-\u9fff]/;
+  Object.assign(lexicon,{'公里每小时':'km/h','公里':'km','千米':'km','厘米':'cm','毫米':'mm','米':'m'});
+  const byInitial = new Map();
+  for (const source of Object.keys(lexicon)) {
+    if (!han.test(source)) continue;
+    const list = byInitial.get(source[0]) || [];
+    list.push(source);
+    byInitial.set(source[0],list);
+  }
+  for (const entries of byInitial.values()) entries.sort((a,b)=>b.length-a.length);
+  function english(str) {
+    if (Object.hasOwn(lexicon, str)) return lexicon[str];
+    if (!han.test(str)) return str;
+    const input = str.replace(/第\s*(\d+)\s*批/g,'Group $1')
+      .replace(/第\s*(\d+)\s*步/g,'Step $1');
+    let out = '';
+    let boundary = false;
+    for (let i=0; i<input.length;) {
+      const match = byInitial.get(input[i])?.find(part=>input.startsWith(part,i));
+      const next = match ? lexicon[match] : input[i];
+      if ((match || boundary) && /[a-zA-Z0-9)]$/.test(out) && /^[a-zA-Z0-9]/.test(next)) out += ' ';
+      out += next;
+      i += match ? match.length : 1;
+      boundary = !!match;
+    }
+    return out.replace(/[，、]/g,', ').replace(/。/g,'. ').replace(/：/g,' · ')
+      .replace(/[「『“]/g,'“').replace(/[」』”]/g,'”').replace(/（/g,' (').replace(/）/g,')')
+      .replace(/\s+([,.;])/g,'$1').replace(/[ \t]+/g,' ').trim();
+  }
+  function text(input, preserveSI=false) {
+    if (typeof input !== 'string' || !input.trim()) return input;
+    const raw = input.trim();
+    const translated = language === 'en' ? english(raw) : raw;
+    const rendered = displayUnits(translated, !preserveSI && units === 'us');
+    if (rendered === raw) return input;
+    const prefix = input.length - input.trimStart().length;
+    return input.slice(0,prefix) + rendered + input.slice(prefix+raw.length);
+  }
+
+  // Remember each text node's actual source, never translate a displayed
+  // number twice. Inputs, simulation state, geometry and data-* keys stay SI.
+  const values = new WeakMap();
+  const attributes = ['title','aria-label','aria-description','aria-valuetext','placeholder','alt'];
+  const ignored = 'script,style,noscript,template,textarea,[data-pref-ui],[translate=no]';
+  function update(node, attr) {
+    const value = attr ? node.getAttribute(attr) : node.data;
+    if (value === null || !value.trim()) return;
+    const record = values.get(node) || Object.create(null);
+    const old = record[attr];
+    if (old && old.result === value && old.language === language && old.units === units) return;
+    const source = old && old.result === value ? old.source : value;
+    // Original engineering drawings and reference tables quote source
+    // units across several cells. Keep their legends and data together.
+    const owner = attr ? node : node.parentElement;
+    const rawTable = !!owner?.closest('#draft,#records,div#compare,#dimensionData,#refDims');
+    const result = text(source,rawTable);
+    record[attr] = {source,result,language,units};
+    values.set(node,record);
+    if (result === value) return;
+    if (attr) node.setAttribute(attr,result);
+    else {
+      const parent = node.parentElement;
+      if (parent?.tagName === 'OPTION' && !parent.hasAttribute('value')) parent.value = parent.textContent;
+      node.data = result;
+    }
+  }
+  function visit(node) {
+    if (node.nodeType === 3) {
+      if (node.parentElement && !node.parentElement.closest(ignored)) update(node,'');
+      return;
+    }
+    if (node.nodeType !== 1 || node.closest(ignored)) return;
+    for (const attr of attributes) if (node.hasAttribute(attr)) update(node,attr);
+    if (node.id === 'cityHUD') addSwitch(node.querySelector('#cityExit')?.parentElement);
+    for (const child of node.childNodes) visit(child);
+  }
+  const switches = new Set();
+  let panel, syncFields;
+  function addSwitch(container) {
+    if (!container || container.querySelector(':scope > .prefSwitch')) return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='prefSwitch';
+    button.dataset.prefUi='';
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls','foresterPrefs');
+    button.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span></span>';
+    button.onclick = () => panel.showModal();
+    switches.add(button);
+    refreshSwitch(button);
+    container.append(button);
+  }
+  function refreshSwitch(button) {
+    const en = language === 'en';
+    const hint = en ? 'Language & units' : '语言与单位';
+    button.title=hint;
+    button.setAttribute('aria-label',hint);
+    button.lastElementChild.textContent=(en?'EN':'中文')+' · '+(units==='us'?'US':'km');
+  }
+  function refresh() {
+    mark();
+    const en = language === 'en';
+    for (const button of switches) refreshSwitch(button);
+    for (const label of panel.querySelectorAll('[data-en]')) label.textContent=en?label.dataset.en:label.dataset.zh;
+    for (const option of panel.querySelectorAll('[data-pref]')) {
+      option.setAttribute('aria-pressed',String(option.value===(option.dataset.pref==='language'?language:units)));
+    }
+    panel.querySelector('button[value=close]').setAttribute('aria-label',en?'Close':'关闭');
+    visit(document.querySelector('title'));
+    visit(document.body);
+    syncFields();
+  }
+  function save() {
+    try { localStorage.setItem(key,JSON.stringify({language,units})); } catch {}
+  }
+  function choose(option) {
+    if (option.dataset.pref === 'language') language=option.value;
+    else units=option.value;
+    save();
+    if (url.searchParams.has('lang') || url.searchParams.has('units')) {
+      const current = new URL(location.href);
+      current.searchParams.delete('lang');
+      current.searchParams.delete('units');
+      history.replaceState(history.state,'',current);
+    }
+    refresh();
+    window.dispatchEvent(new Event('sk-preferences'));
+  }
+  function mount() {
+    panel=document.createElement('dialog');
+    panel.id='foresterPrefs';
+    panel.dataset.prefUi='';
+    panel.setAttribute('aria-labelledby','prefTitle');
+    panel.innerHTML=`
+      <form method="dialog">
+        <div class="prefTitle"><strong id="prefTitle" data-en="Language & units" data-zh="语言与单位"></strong><button value="close">×</button></div>
+        <fieldset><legend data-en="Language" data-zh="界面语言"></legend>
+          <div><button type="button" data-pref="language" value="en" lang="en">English</button>
+          <button type="button" data-pref="language" value="zh" lang="zh-CN">简体中文</button></div>
+        </fieldset>
+        <fieldset><legend data-en="Units" data-zh="显示单位"></legend>
+          <div><button type="button" data-pref="units" value="us"><b data-en="US" data-zh="美制"></b><small>mi · mph · ft · in</small></button>
+          <button type="button" data-pref="units" value="metric"><b data-en="Metric" data-zh="公制"></b><small>km · km/h · m · cm</small></button></div>
+        </fieldset>
+        <button class="prefDone" value="done" data-en="Done" data-zh="完成"></button>
+      </form>`;
+    document.body.append(panel);
+    panel.addEventListener('click', e=>{
+      const option=e.target.closest('[data-pref]');
+      if (option) choose(option);
+      else if(e.target===panel) panel.close();
+    });
+    for (const kind of ['keydown','keyup']) panel.addEventListener(kind,e=>e.stopPropagation());
+    if (scope === 'map') {
+      const title=document.querySelector('main h1');
+      const row=document.createElement('div');
+      row.className='mapHeading';
+      title.before(row);row.append(title);addSwitch(row);
+    } else if (scope==='main') {
+      addSwitch(document.querySelector('.headBtns'));
+      addSwitch(document.querySelector('#cabTop h1'));
+    } else addSwitch(document.querySelector(scope==='home'?'header nav':'.headerActions'));
+    syncFields=setupNumberFields(()=>units==='us');
+    if (url.searchParams.has('lang') || url.searchParams.has('units')) save();
+    refresh();
+    const observer = new MutationObserver(mutations=>{
+      let inputs=false;
+      for (const change of mutations) {
+        if (change.type==='childList') {
+          for (const node of change.addedNodes) {
+            if (!node.isConnected) continue;
+            visit(node);
+            if (node.nodeType===1 && (node.matches('input') || node.querySelector('input'))) inputs=true;
+          }
+        } else if (change.type==='characterData') {
+          if (change.target.isConnected) visit(change.target);
+        } else if (!change.target.closest(ignored)) update(change.target,change.attributeName);
+      }
+      if (inputs) syncFields();
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attributes});
+    window.addEventListener('pageshow',e=>{
+      if (!e.persisted) return;
+      const previous=stored();
+      if (previous.language && previous.units) {
+        language=previous.language;units=previous.units;refresh();
+        window.dispatchEvent(new Event('sk-preferences'));
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded',mount,{once:true});
+  return {text,get us(){return units==='us';},get en(){return language==='en';}};
+})();
+</script>
 <main><a href="./">‹ 练习首页</a><h1>Mission Hill · HMS 停车地图</h1><div id="bostonMap"></div>
 <footer>查询依据　<a href="https://gisportal.boston.gov/arcgis/rest/services/BTD/Cartegraph_BTD_readonly/FeatureServer">Boston Transportation Department</a>　·　<a href="https://www.boston.gov/sites/default/files/embed/2/2018_btd_sign_code_book_may_2018.pdf">停车标志代码</a>　·　<a href="https://campusplanning.hms.harvard.edu/campus-services/parking-commuter-services/parking/parking-office-faq">HMS 车库</a></footer>
 </main><script>// City of Boston, BTD. See data/references/boston for sources and filters.
