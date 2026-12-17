@@ -3,78 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7f6">
-<title>Forester SK · 三维停车练习场</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2238%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%2211%22%20fill%3D%22%23006f61%22%2F%3E%3Cpath%20d%3D%22M12.6%2029V10.7H22a6.3%206.3%200%201%201%200%2012.6h-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19%2029h9%22%20fill%3D%22none%22%20stroke%3D%22%2386efc4%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#091f2f">
+<title>Forester SK · 三维停车练习场</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2238%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%2211%22%20fill%3D%22%23091f2f%22%2F%3E%3Cpath%20d%3D%22M12.6%2029V10.7H22a6.3%206.3%200%201%201%200%2012.6h-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19%2029h9%22%20fill%3D%22none%22%20stroke%3D%22%23fb4d42%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--ink:#172d2a;--muted:#586967;--teal:#007565;--line:#dbe3df}
-body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
+/* City of Boston palette, with darker text on pale selected controls.
+   https://www.boston.gov/government/cabinets/innovation-and-technology/brand-guidelines */
+:root {
+  --ui-background: #f2f2f2;
+  --ui-surface: #ffffff;
+  --ui-ink: #091f2f;
+  --ui-muted: #58585b;
+  --ui-line: #e0e0e0;
+  --ui-primary: #1871bd;
+  --ui-primary-hover: #115b9b;
+  --ui-focus: #1871bd;
+  --ui-selected: #e6f2ff;
+  --ui-selected-ink: #0c4d83;
+  --ui-selected-border: #a6c9e8;
+  --ui-accent: #fb4d42;
+  --ui-sky: #51acff;
+  --ui-dark: #0c2639;
+  --ui-danger: #a23525;
+  --ui-radius-control: 9px;
+  --ui-radius-panel: 16px;
+  --ui-gap-small: 6px;
+  --ui-gap-medium: 12px;
+  --ui-font-body: 14px;
+  --ui-font-caption: 12px;
+}
+
+:root{color-scheme:light}
+body{margin:0;background:var(--ui-background);color:var(--ui-ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
 a,button{color:inherit;text-decoration:none;font:inherit;-webkit-tap-highlight-color:transparent}
 button{background:none;border:0;padding:0;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #13ac90;outline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ui-focus);outline-offset:4px}
 svg{display:block}h1,h2,h3,p{margin:0}
 .icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1224px;width:91%;margin:0 auto}
 header,nav,.brand,.action,.links,footer,footer div,.head{display:flex;align-items:center}
 header,footer,.head{justify-content:space-between}
 header{height:86px}.brand{gap:12px;font:750 20px/1.1 system-ui;letter-spacing:-.045em}
-.brand span{font-weight:550;color:var(--teal);letter-spacing:-.03em}
+.brand span{font-weight:550;color:var(--ui-primary);letter-spacing:-.03em}
 nav,footer div{gap:28px}nav{font-size:14px;font-weight:550}
 nav>*{display:flex;align-items:center;gap:8px}
-nav .icon{width:18px;height:18px;color:#415852}
-nav>*:hover,footer button:hover{color:var(--teal)}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:white;background:linear-gradient(105deg,#102c2c 5%,#162f30 40%,#304746);min-height:clamp(326px,28vw,382px);display:flex;align-items:center}
+nav .icon{width:18px;height:18px;color:var(--ui-ink)}
+nav>*:hover,footer button:hover{color:var(--ui-primary)}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:white;background:var(--ui-ink);min-height:clamp(326px,28vw,382px);display:flex;align-items:center}
 .copy{padding:44px 5.3%;z-index:2}
-.eyebrow{display:flex;align-items:center;gap:11px;color:#92e7c8;font:600 12px/1.6 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
-.eyebrow::before{content:"";width:24px;height:2px;background:currentColor}
+.eyebrow{display:flex;align-items:center;gap:11px;color:#a3d2ff;font:600 12px/1.6 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em}
+.eyebrow::before{content:"";width:24px;height:3px;background:var(--ui-accent)}
 h1{font-size:clamp(38px,4.1vw,58px);font-weight:700;line-height:1.25;letter-spacing:.02em;margin:14px 0}
-.copy p{max-width:26em;font-size:16px;line-height:1.85;color:#d1dedb;text-wrap:balance}
+.copy p{max-width:26em;font-size:16px;line-height:1.85;color:#d8e6f4;text-wrap:balance}
 .links{gap:14px;margin-top:32px}
 .action{min-height:48px;padding:10px 23px;border-radius:11px;font-weight:620;gap:10px;justify-content:center;border:1px solid #ffffff5e;background:#ffffff09;transition:background .18s,transform .18s}
 .action:hover{background:#ffffff1b;transform:translateY(-2px)}
-.primary{color:#102f2b;border-color:transparent;background:#83f0c5}
-.primary:hover{background:#a3ffda}.action .icon{width:18px}
+.primary{color:white;border-color:transparent;background:var(--ui-primary)}
+.hero .action:focus-visible{outline-color:var(--ui-sky)}
+.primary:hover{background:var(--ui-primary-hover)}.action .icon{width:18px}
 .lot,.lot:after{position:absolute;inset:0;pointer-events:none}
-.lot{background:radial-gradient(ellipse at 80% 55%,#5d6b6d,#293e41 52%,#233636)}
-.lot:after{content:"";background:linear-gradient(90deg,#102a2c 3%,#102c2dfc 28%,#102b2ddb 40%,#122d2f00 68%),linear-gradient(0deg,#081a1c2e,transparent 35%)}
+.lot{background:radial-gradient(ellipse at 80% 55%,#5b7183,#314b62 52%,#142b3c)}
+.lot:after{content:"";background:linear-gradient(90deg,var(--ui-ink) 3%,#091f2ffc 28%,#091f2fdb 40%,#091f2f00 68%),linear-gradient(0deg,#091f2f2e,transparent 35%)}
 .bay{position:absolute;top:50%;left:76%;aspect-ratio:2.15;height:100%;transform:translate(-50%,-50%) rotate(29deg)}
 .bay>svg{width:100%;height:100%;overflow:visible}
 .car{position:absolute;display:block;inset:50% auto auto 50%;height:95%;width:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 3px #010909c0) drop-shadow(6px 13px 11px #03080a91)}
 .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.22;mix-blend-mode:soft-light}
 h2{font-size:23px;font-weight:650;letter-spacing:.015em;margin:32px 0 16px}
 .lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.lesson{background:#fff;position:relative;border-radius:18px;padding:23px;border:1px solid var(--line);box-shadow:0 3px 5px #15252403;transition:transform .18s,border-color .18s,box-shadow .18s}
-.lesson:hover{transform:translateY(-3px);box-shadow:0 6px 18px #102b2710;border-color:#8ab4ab}
-.go{position:absolute;right:20px;top:21px;color:#738580;width:18px;height:18px}
-.lesson:hover .go{color:var(--teal)}
-.sketch{width:77px;height:56px;margin:0 0 17px;fill:none;stroke:var(--teal);stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
-.lesson:nth-child(2) .sketch{stroke:#a56525}
-.lesson:nth-child(3) .sketch{stroke:#286697}
-.lesson:nth-child(4) .sketch{stroke:#6b5698}
+.lesson{background:#fff;position:relative;border-radius:18px;padding:23px;border:1px solid var(--ui-line);box-shadow:0 3px 5px #091f2f03;transition:transform .18s,border-color .18s,box-shadow .18s}
+.lesson:hover{transform:translateY(-3px);box-shadow:0 6px 18px #091f2f10;border-color:#b6d0e7}
+.go{position:absolute;right:20px;top:21px;color:#45789c;width:18px;height:18px}
+.lesson:hover .go{color:var(--ui-primary)}
+.sketch{width:77px;height:56px;margin:0 0 17px;fill:none;stroke:var(--ui-ink);stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.lesson:hover .sketch{stroke:var(--ui-primary)}
 h3{font-size:19px;font-weight:650;margin-bottom:4px}
-.lesson p{text-wrap:balance;color:var(--muted);font-size:14px;line-height:1.6}
-footer{margin:32px 0 0;padding:20px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;gap:15px}
+.lesson p{text-wrap:balance;color:var(--ui-muted);font-size:14px;line-height:1.6}
+footer{margin:32px 0 0;padding:20px 0 28px;border-top:1px solid var(--ui-line);color:var(--ui-muted);font-size:13px;gap:15px}
 footer button{white-space:nowrap}
-dialog{background:white;border:none;color:var(--ink);width:min(530px,92vw);padding:24px 28px 30px;border-radius:22px;box-shadow:0 30px 100px #0018113b;max-height:88dvh}
-dialog::backdrop{background:#14272888}
-dialog .head{margin:0 0 14px;border-bottom:1px solid var(--line);padding:0 0 13px}dialog h2{margin:0;font-size:21px}
-dialog button{padding:8px;border-radius:50%;background:#f2f5f4}
+dialog{background:white;border:none;color:var(--ui-ink);width:min(530px,92vw);padding:24px 28px 30px;border-radius:22px;box-shadow:0 30px 100px #091f2f3b;max-height:88dvh}
+dialog::backdrop{background:#091f2f88}
+dialog .head{margin:0 0 14px;border-bottom:1px solid var(--ui-line);padding:0 0 13px}dialog h2{margin:0;font-size:21px}
+dialog button{padding:8px;border-radius:50%;background:#f2f2f2}
 dialog h3{font-size:16px;margin:18px 0 6px}
-dialog p{line-height:1.85;color:#465b55;font-size:14px}
-dialog a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
-kbd{background:#f0f5f3;border:1px solid #dce6e1;border-radius:5px;padding:2px 5px;font:600 13px/1.1 system-ui;white-space:nowrap}
+dialog p{line-height:1.85;color:var(--ui-muted);font-size:14px}
+dialog a{color:var(--ui-primary);text-decoration:underline;text-underline-offset:3px}
+kbd{background:#f2f2f2;border:1px solid #e0e0e0;border-radius:5px;padding:2px 5px;font:600 13px/1.1 system-ui;white-space:nowrap}
 @media(max-width:1000px){
  .wrap{width:93%}.copy{padding-left:4%}.copy p{max-width:21em;font-size:15px}.bay{height:88%;left:78%}
  .links{gap:10px}.action{padding:10px 17px}.lessons{gap:12px}.lesson{padding:17px}.lesson p{font-size:13px}
 }
 @media(max-width:800px){
- .lessons{grid-template-columns:1fr 1fr}.bay{height:79%;left:80%}.lot:after{background:linear-gradient(90deg,#102a2c 5%,#102c2df5 40%,#102b2d00 72%)}
+ .lessons{grid-template-columns:1fr 1fr}.bay{height:79%;left:80%}.lot:after{background:linear-gradient(90deg,var(--ui-ink) 5%,#091f2ff5 40%,#091f2f00 72%)}
  .copy p{max-width:19em}.copy{padding-block:36px}.hero{min-height:300px}
 }
 @media(max-width:650px){
  .wrap{width:92%}header{height:69px}.brand{font-size:17px;gap:8px}.brand svg{width:32px}
  nav{font-size:13px;gap:15px}nav>*{gap:4px}nav .icon{width:16px}
- .hero{border-radius:20px;display:block}.lot:after{background:linear-gradient(0deg,#102b2c 1%,#102b2cfb 43%,#102b2da8 55%,#102b2d00 75%)}
+ .hero{border-radius:20px;display:block}.lot:after{background:linear-gradient(0deg,var(--ui-ink) 1%,#091f2ffb 43%,#091f2fa8 55%,#091f2f00 75%)}
  .bay{top:22%;height:51%;left:56%;transform:translate(-50%,-50%) rotate(60deg)}
  .copy{position:relative;padding:clamp(168px,45vw,200px) 22px 24px}.copy p{font-size:14px;max-width:26em;line-height:1.75}
  h1{font-size:clamp(29px,7.2vw,38px);margin:8px 0 10px}.eyebrow{font-size:10px}
@@ -95,12 +120,12 @@ kbd{background:#f0f5f3;border:1px solid #dce6e1;border-radius:5px;padding:2px 5p
   <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15"/></symbol>
-  <symbol id="tinycar" viewBox="0 0 20 36"><rect x="2" y="1.6" width="16" height="33" rx="5" fill="#d5f2e9"/><path d="m4 14 12 0-1-4H5Zm0 11h12m-15-10h2m14 0h2"/></symbol>
+  <symbol id="tinycar" viewBox="0 0 20 36"><rect x="2" y="1.6" width="16" height="33" rx="5" fill="#cadff5"/><path d="m4 14 12 0-1-4H5Zm0 11h12m-15-10h2m14 0h2"/></symbol>
  </defs>
 </svg>
 <div class="wrap">
  <header>
-  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#006f61"/><path d="M12.6 29V10.7H22a6.3 6.3 0 1 1 0 12.6h-4" fill="none" stroke="white" stroke-width="4.4" stroke-linecap="round"/><path d="M19 29h9" fill="none" stroke="#86efc4" stroke-width="3.5" stroke-linecap="round"/></svg><div>Forester <span>SK</span></div></div>
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#091f2f"/><path d="M12.6 29V10.7H22a6.3 6.3 0 1 1 0 12.6h-4" fill="none" stroke="white" stroke-width="4.4" stroke-linecap="round"/><path d="M19 29h9" fill="none" stroke="#fb4d42" stroke-width="3.5" stroke-linecap="round"/></svg><div>Forester <span>SK</span></div></div>
   <nav aria-label="辅助工具">
    <a href="Mission-Hill-HMS.html"><svg class="icon" aria-hidden="true"><use href="#map"/></svg>停车地图</a>
    <button data-open="guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>操作指南</button>
@@ -113,21 +138,21 @@ kbd{background:#f0f5f3;border:1px solid #dce6e1;border-radius:5px;padding:2px 5p
      <svg viewBox="-430 -200 860 400">
       <defs>
        <pattern id="stripes" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><rect width="9" height="21" fill="#eed17c"/></pattern>
-       <linearGradient id="marked" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#60edcd" stop-opacity=".02"/><stop offset="1" stop-color="#63fdca" stop-opacity=".24"/></linearGradient>
+       <linearGradient id="marked" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ui-sky)" stop-opacity=".02"/><stop offset="1" stop-color="var(--ui-sky)" stop-opacity=".24"/></linearGradient>
       </defs>
-      <g stroke="#dde9e4" stroke-width="6" fill="none" opacity=".55">
+      <g stroke="#e4f1ff" stroke-width="6" fill="none" opacity=".55">
        <path d="M-750-210H750M-750 212H750" opacity=".6"/>
        <path d="M-525-210v422m210-422v422m210-422v422m210-422v422m210-422v422m210-422v422"/>
        <path d="M-700-275H700" stroke-dasharray="58 48" opacity=".6"/>
       </g>
-      <g opacity=".55" font-size="48" font-family="system-ui" fill="#eff7ec" text-anchor="middle" font-weight="750">
+      <g opacity=".55" font-size="48" font-family="system-ui" fill="#e4f1ff" text-anchor="middle" font-weight="750">
        <text x="-210" y="40">06</text><text x="210" y="40">08</text>
       </g>
       <path d="M328 -200h184v404H328Z" fill="url(#stripes)" opacity=".7"/>
       <rect x="-100" y="-207" width="200" height="416" fill="url(#marked)"/>
-      <g stroke="#79ffd7" stroke-width="6" fill="none"><path d="M-106-132v-68h51m110 0h51v68M-106 134v69h51m110 0h51v-69"/></g>
-      <g stroke-width="3" stroke="#99ffe2" stroke-dasharray="8 8" opacity=".7" fill="none"><path d="M-83 105v140q0 96-120 110H-600M83 105v150q0 242-248 265H-610"/></g>
-      <g stroke-width="11" stroke-linecap="round" stroke="#253337" fill="none"><path d="M-277-148h42m50 0h42m286 0h42m50 0h42"/></g>
+      <g stroke="var(--ui-sky)" stroke-width="6" fill="none"><path d="M-106-132v-68h51m110 0h51v68M-106 134v69h51m110 0h51v-69"/></g>
+      <g stroke-width="3" stroke="#a3d2ff" stroke-dasharray="8 8" opacity=".7" fill="none"><path d="M-83 105v140q0 96-120 110H-600M83 105v150q0 242-248 265H-610"/></g>
+      <g stroke-width="11" stroke-linecap="round" stroke="var(--ui-ink)" fill="none"><path d="M-277-148h42m50 0h42m286 0h42m50 0h42"/></g>
       <path d="M-277-150h42m50 0h42m286 0h42m50 0h42" stroke-width="7" stroke-dasharray="10 6" stroke="#e7bd59" fill="none"/>
      </svg>
      <svg class="grain"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/></filter><rect x="-25%" y="-100%" width="150%" height="300%" filter="url(#noise)"/></svg>
@@ -137,7 +162,7 @@ kbd{background:#f0f5f3;border:1px solid #dce6e1;border-radius:5px;padding:2px 5p
    <div class="copy">
     <div class="eyebrow">2021 SUBARU FORESTER</div>
     <h1 id="home">三维停车练习场</h1>
-    <p>切换驾驶座、俯视和倒车影像，练习判断车距，找到合适的转向时机。</p>
+    <p>切换驾驶座、俯视和倒车影像，<br>练习判断车距，找到合适的转向时机。</p>
     <div class="links">
      <a class="action primary" href="Forester-SK-3D.html">开始停车练习<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
      <a class="action" href="Forester-SK-3D.html#drive=marked-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-3-8-8-3z"/></svg>地图驾驶</a>
@@ -149,22 +174,22 @@ kbd{background:#f0f5f3;border:1px solid #dce6e1;border-radius:5px;padding:2px 5p
    <div class="lessons">
     <a class="lesson" href="Forester-SK-3D.html#garage">
      <svg class="go icon" aria-hidden="true"><use href="#diagonal"/></svg>
-     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><path fill="#e4f4ef" stroke="none" d="M17 9H63V53H17Z"/><path d="M8 10H72M17 10V54M63 10V54M8 10l6-6m5 6 6-6m5 6 6-6m5 6 6-6m5 6 6-6m5 6 6-6M28 17h24"/><use href="#tinycar" width="20" height="36" x="30" y="21" transform="rotate(180 40 39)"/></svg>
+     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><path fill="var(--ui-selected)" stroke="none" d="M17 9H63V53H17Z"/><path d="M8 10H72M17 10V54M63 10V54M8 10l6-6m5 6 6-6m5 6 6-6m5 6 6-6m5 6 6-6m5 6 6-6M28 17h24"/><use stroke="var(--ui-primary)" href="#tinycar" width="20" height="36" x="30" y="21" transform="rotate(180 40 39)"/></svg>
      <h3>地库入库</h3><p>观察倒车影像，判断车尾与墙的距离。</p>
     </a>
     <a class="lesson" href="Forester-SK-3D.html#turn=right,4,0.5">
      <svg class="go icon" aria-hidden="true"><use href="#diagonal"/></svg>
-     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><path fill="#fff0d6" stroke="none" d="M10 53V5H72V36H41V53"/><path d="M10 53V5H72M41 53V36H72"/><path d="M26 51V35Q26 20 42 20H65" stroke-dasharray="4 5"/><path d="m59 14 7 6-7 6" stroke-width="2.8"/></svg>
+     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><path fill="var(--ui-selected)" stroke="none" d="M10 53V5H72V36H41V53"/><path d="M10 53V5H72M41 53V36H72"/><path d="M26 51V35Q26 20 42 20H65" stroke-dasharray="4 5" stroke="var(--ui-primary)"/><path d="m59 14 7 6-7 6" stroke="var(--ui-primary)" stroke-width="2.8"/></svg>
      <h3>直角转弯</h3><p>沿墙慢速右转，观察内侧后轮的轨迹。</p>
     </a>
     <a class="lesson" href="Forester-SK-Sight.html">
      <svg class="go icon" aria-hidden="true"><use href="#diagonal"/></svg>
-     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><path d="M12 22Q38-11 64 22Q38 55 12 22Z" fill="#e1f0fa"/><circle cx="38" cy="22" r="9" fill="#fff"/><circle cx="38" cy="22" r="3.5" fill="#286697" stroke="none"/><path d="M11 53H66M11 44v9m11-5v5m11-9v9m11-5v5m11-9v9m11-5v5"/></svg>
+     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><path d="M12 22Q38-11 64 22Q38 55 12 22Z" fill="var(--ui-selected)"/><circle cx="38" cy="22" r="9" fill="#fff"/><circle cx="38" cy="22" r="3.5" fill="var(--ui-primary)" stroke="none"/><path stroke="var(--ui-primary)" d="M11 53H66M11 44v9m11-5v5m11-9v9m11-5v5m11-9v9m11-5v5"/></svg>
      <h3>眼点测距</h3><p>调整驾驶坐姿，测量车头遮挡的范围。</p>
     </a>
     <a class="lesson" href="Forester-SK-3D.html#cabin">
      <svg class="go icon" aria-hidden="true"><use href="#diagonal"/></svg>
-     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><circle cx="40" cy="30" r="23" fill="#f1edfb"/><circle cx="40" cy="30" r="18" fill="white"/><path d="M22 27Q40 21 58 27l-10 6-5 14h-6l-5-14Z" fill="#e7e0f6"/><path d="M9 38A30 30 0 0 1 16 9M7 31l2 7 5-6M71 21A30 30 0 0 1 64 50M66 27l5-6 2 7"/></svg>
+     <svg class="sketch" aria-hidden="true" viewBox="0 0 80 58"><circle cx="40" cy="30" r="23" fill="var(--ui-selected)"/><circle cx="40" cy="30" r="18" fill="white"/><path d="M22 27Q40 21 58 27l-10 6-5 14h-6l-5-14Z" fill="#cadff5"/><path stroke="var(--ui-primary)" d="M9 38A30 30 0 0 1 16 9M7 31l2 7 5-6M71 21A30 30 0 0 1 64 50M66 27l5-6 2 7"/></svg>
      <h3>内饰环视</h3><p>从驾驶座转头查看后视镜、立柱和仪表。</p>
     </a>
    </div>

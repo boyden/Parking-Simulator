@@ -1,19 +1,24 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mission Hill · HMS 停车地图</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2238%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%2211%22%20fill%3D%22%23006f61%22%2F%3E%3Cpath%20d%3D%22M12.6%2029V10.7H22a6.3%206.3%200%201%201%200%2012.6h-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19%2029h9%22%20fill%3D%22none%22%20stroke%3D%22%2386efc4%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<title>Mission Hill · HMS 停车地图</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2238%22%20height%3D%2238%22%20viewBox%3D%220%200%2040%2040%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2238%22%20height%3D%2238%22%20rx%3D%2211%22%20fill%3D%22%23091f2f%22%2F%3E%3Cpath%20d%3D%22M12.6%2029V10.7H22a6.3%206.3%200%201%201%200%2012.6h-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19%2029h9%22%20fill%3D%22none%22%20stroke%3D%22%23fb4d42%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
-/* Shared by the offline pages and Storybook. Export with npm run tokens. */
+/* City of Boston palette, with darker text on pale selected controls.
+   https://www.boston.gov/government/cabinets/innovation-and-technology/brand-guidelines */
 :root {
-  --ui-background: #eef2f3;
+  --ui-background: #f2f2f2;
   --ui-surface: #ffffff;
-  --ui-ink: #1c303b;
-  --ui-muted: #526977;
-  --ui-line: #d7e3e5;
-  --ui-primary: #086d62;
-  --ui-primary-hover: #00584c;
-  --ui-focus: #007569;
-  --ui-selected: #e0f3ed;
-  --ui-selected-ink: #076659;
+  --ui-ink: #091f2f;
+  --ui-muted: #58585b;
+  --ui-line: #e0e0e0;
+  --ui-primary: #1871bd;
+  --ui-primary-hover: #115b9b;
+  --ui-focus: #1871bd;
+  --ui-selected: #e6f2ff;
+  --ui-selected-ink: #0c4d83;
+  --ui-selected-border: #a6c9e8;
+  --ui-accent: #fb4d42;
+  --ui-sky: #51acff;
+  --ui-dark: #0c2639;
   --ui-danger: #a23525;
   --ui-radius-control: 9px;
   --ui-radius-panel: 16px;
@@ -28,15 +33,15 @@ main{max-width:1060px;margin:2vh auto;background:var(--ui-surface);border-radius
 h1{font-size:clamp(19px,3vw,25px);margin:0}
 a{color:var(--ui-primary)}footer{font-size:var(--ui-font-caption)}
 @media(max-width:700px){main{margin:0;padding:12px}}
-#bostonOpen{display:block;padding:1px 6px;border:1px solid #acdbd2;border-radius:6px;background:#ebfaf6;color:#096457;font:650 11px/1.6 system-ui;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#bostonOpen:hover{background:#c9f0e8}
+#bostonOpen{display:block;padding:1px 6px;border:1px solid #a6c9e7;border-radius:6px;background:var(--ui-selected);color:var(--ui-selected-ink);font:650 11px/1.6 system-ui;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bostonOpen:hover{background:#d2e8ff}
 #dialog:has(.bmGrid){width:min(1050px,96vw);max-height:96dvh}
 #dialog:has(.bmGrid) .head{padding:10px 16px}
 #dialog:has(.bmGrid) .doc{padding:4px 14px 10px}
-#bostonMap{font:13px/1.5 system-ui;color:#1d3943}
+#bostonMap{font:13px/1.5 system-ui;color:var(--ui-ink)}
 #bostonMap *{box-sizing:border-box}
-#bostonMap button,#bostonMap input{background:#fff;color:#254454;border:1px solid #d4e0e1;border-radius:8px;font:600 12px/1.45 system-ui;padding:7px 10px;cursor:pointer}
-#bostonMap button:hover,#bostonMap button[aria-pressed=true]{background:#ebf6f4;border-color:#a9cecb}
+#bostonMap button,#bostonMap input{background:var(--ui-surface);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:8px;font:600 12px/1.45 system-ui;padding:7px 10px;cursor:pointer}
+#bostonMap button:hover,#bostonMap button[aria-pressed=true]{background:var(--ui-selected);border-color:#8ebadf}
 #bostonMap .bmFilters{display:flex;flex-wrap:wrap;gap:5px;padding:9px 0}
 #bostonMap .bmFilters button[aria-pressed=false]{color:var(--ui-muted);background:#f5f6f7}
 .bmFilters button:before,.bmResults button:before{content:"";display:inline-block;background:var(--ink);width:9px;height:9px;border-radius:50%;margin-right:6px}
@@ -45,16 +50,16 @@ a{color:var(--ui-primary)}footer{font-size:var(--ui-font-caption)}
 .bmPlot{border-radius:14px;overflow:hidden;position:relative;min-width:0;min-height:0}
 .bmPlot canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair}
 .bmZoom{position:absolute;right:10px;top:10px;display:flex;gap:4px}
-.bmScale{position:absolute;bottom:10px;left:12px;background:#ffffffd4;border-bottom:2px solid #324959;text-align:center;white-space:nowrap;font-size:11px;pointer-events:none}
+.bmScale{position:absolute;bottom:10px;left:12px;background:#ffffffd4;border-bottom:2px solid var(--ui-dark);text-align:center;white-space:nowrap;font-size:11px;pointer-events:none}
 .bmSide{display:flex;flex-direction:column;gap:9px;min-height:0}
 #bostonMap input{cursor:text;width:100%;font-weight:400;font-size:14px;padding:9px}
-.bmInfo{flex:none;max-height:65%;overflow:auto;background:#f0f6f6;border-radius:10px;padding:12px}
+.bmInfo{flex:none;max-height:65%;overflow:auto;background:#f2f7fc;border-radius:10px;padding:12px}
 .bmInfo strong{font-size:17px;display:block}
-.bmInfo small{display:block;color:#516b76;font-size:11px;margin:1px 0 6px}
-#bostonMap .bmInfo button{color:white;background:var(--ui-primary);border:none;margin-top:10px;width:100%}
+.bmInfo small{display:block;color:var(--ui-muted);font-size:11px;margin:1px 0 6px}
+#bostonMap .bmInfo button{color:var(--ui-surface);background:var(--ui-primary);border:none;margin-top:10px;width:100%}
 .bmResults{min-height:0;overflow:auto;overscroll-behavior:contain}
 #bostonMap .bmResults button{border:0;text-align:left;width:100%;display:block;padding:9px}
-.bmCount,.bmNote{font-size:12px;color:#516b76}
+.bmCount,.bmNote{font-size:12px;color:var(--ui-muted)}
 .bmNote{padding:9px 0}
 @media(max-width:700px){
  .bmGrid{display:flex;flex-direction:column;height:auto}
@@ -66,14 +71,13 @@ a{color:var(--ui-primary)}footer{font-size:var(--ui-font-caption)}
  #dialog:has(.bmGrid) .head h2{font-size:15px}
 }
 #bostonMap .bmChecked{margin:0 0 8px}
-#bostonMap .bmChecked[aria-pressed=true]{background:#086b61;color:white}
-.bmSurvey{margin-top:6px;padding-top:5px;border-top:1px solid #c9dcda;color:#135c59;font-size:12px}
-.bmSurvey a{color:#165d90;white-space:nowrap}
+#bostonMap .bmChecked[aria-pressed=true]{background:var(--ui-primary);color:var(--ui-surface)}
+.bmSurvey{margin-top:6px;padding-top:5px;border-top:1px solid #c5d9eb;color:var(--ui-selected-ink);font-size:12px}
+.bmSurvey a{color:var(--ui-selected-ink);white-space:nowrap}
 @media(max-width:700px){.bmInfo{max-height:none}}
 #bostonMap .bmInfo{max-height:75%}
-#bostonMap .bmInfo .bmDrive{background:#0b655e}
-#bostonMap .bmInfo .bmPractice,#bostonMap .bmInfo .bmRoute{background:#ffffff;color:#12645d;border:1px solid #a6cfc7;margin-top:6px}
-#bostonMap .bmInfo button:hover{background:#084f49;color:white}
+#bostonMap .bmInfo .bmPractice,#bostonMap .bmInfo .bmRoute{background:var(--ui-surface);color:var(--ui-selected-ink);border:1px solid #9cbfdd;margin-top:6px}
+#bostonMap .bmInfo button:hover{background:var(--ui-primary-hover);color:var(--ui-surface)}
 #bostonMap .bmResults{flex:1 1 80px}
 @media(max-width:700px){#bostonMap .bmInfo{max-height:none}#bostonMap .bmResults{flex-basis:auto}}
 </style>
